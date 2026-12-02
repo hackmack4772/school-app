@@ -6,10 +6,11 @@ import { apiRequest, NetworkError } from '@/shared/api'
 import { useAuth } from '@/shared/auth'
 import { onSignOut } from '@/shared/auth/session'
 import { fetchMyChildren, type Child } from './children'
+import { P } from './keys'
 import { contextsOf, MeSchema, type AppContext } from './me'
 import { roleOf, type Role } from './tabs'
 
-const ME_CACHE_KEY = 'me.v1'
+const ME_CACHE_KEY = 'me.v2' // v2: schools carry their name
 onSignOut(() => AsyncStorage.removeItem(ME_CACHE_KEY))
 
 // Last good /me is kept on the phone so the app (and offline attendance) works without network
@@ -35,7 +36,7 @@ type CurrentContextValue = {
   current: AppContext | null
   role: Role | null
   select: (index: number) => void
-  children: Child[] // parents only
+  children: Child[] // parents only, across all their schools
   child: Child | null
   selectChild: (studentId: string) => void
 }
@@ -58,11 +59,9 @@ export function PermissionsProvider({ children: node }: { children: ReactNode })
   const current = contexts[index] ?? contexts[0] ?? null
   const role = current ? roleOf(current.permissions) : null
 
-  const kids = useQuery({
-    queryKey: ['me', 'children', current?.schoolId],
-    queryFn: () => fetchMyChildren(current!.schoolId!),
-    enabled: role === 'parent' && !!current?.schoolId,
-  })
+  // Only people with child access anywhere ask for children (no call for teachers)
+  const canReadChildren = contexts.some(c => c.permissions.includes(P.childRead))
+  const kids = useQuery({ queryKey: ['me', 'children'], queryFn: fetchMyChildren, enabled: canReadChildren })
 
   const value = useMemo(() => {
     const list = kids.data ?? []
@@ -75,8 +74,15 @@ export function PermissionsProvider({ children: node }: { children: ReactNode })
         setChildId(null)
       },
       children: list,
-      child: list.find(c => c.studentId === childId) ?? list[0] ?? null,
-      selectChild: setChildId,
+      child:
+        list.find(c => c.studentId === childId) ?? list.find(c => c.schoolId === current?.schoolId) ?? list[0] ?? null,
+      // Picking a child in another school also switches to that school
+      selectChild: (studentId: string) => {
+        const school = list.find(c => c.studentId === studentId)?.schoolId
+        const i = contexts.findIndex(c => c.schoolId === school)
+        if (i >= 0) setIndex(i)
+        setChildId(studentId)
+      },
     }
   }, [contexts, current, role, kids.data, childId])
   return <CurrentContext.Provider value={value}>{node}</CurrentContext.Provider>

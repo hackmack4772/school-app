@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next'
 import { useCurrentContext, usePermission, P } from '@/shared/permissions'
 import { NeedsAttentionList, OfflineBanner } from '@/shared/offline'
 import { makeStyles } from '@/shared/theme'
-import { AppText, Card, Screen, useBreakpoint } from '@/shared/ui'
+import { AppText, Card, ListItem, Screen, useBreakpoint } from '@/shared/ui'
 
 export function HomeScreen() {
   const { role } = useCurrentContext()
@@ -47,13 +47,30 @@ function TeacherHome() {
 // TODO: the selected child's attendance, fees due and school news
 function ParentHome() {
   const { t } = useTranslation('home')
-  const { child } = useCurrentContext()
+  const { child, children, selectChild } = useCurrentContext()
   return (
     <>
       <AppText variant="title" accessibilityRole="header">
-        {t('parentTitle', { name: child?.name ?? '' })}
+        {t('parentTitle', { name: child?.displayName ?? '' })}
       </AppText>
       <AppText color="textMuted">{t('parentBody')}</AppText>
+      {children.length > 0 && (
+        <Card testID="children-list">
+          <AppText variant="subtitle" accessibilityRole="header">
+            {t('childrenTitle')}
+          </AppText>
+          {children.map(c => (
+            <ListItem
+              key={c.studentId}
+              testID={`home-child-${c.studentId}`}
+              title={c.displayName}
+              subtitle={t('childSchool', { section: c.sectionName, school: c.schoolName })}
+              selected={c.studentId === child?.studentId}
+              onPress={children.length > 1 ? () => selectChild(c.studentId) : undefined}
+            />
+          ))}
+        </Card>
+      )}
       <Grid>
         <Card>
           <AppText variant="subtitle">{t('attendanceCard')}</AppText>

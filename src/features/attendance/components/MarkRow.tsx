@@ -4,11 +4,11 @@ import { View } from 'react-native'
 import { useTranslation } from 'react-i18next'
 import { makeStyles } from '@/shared/theme'
 import { AppText, StatusChip, type Tone } from '@/shared/ui'
-import { STATUSES, type AttendanceStatus, type RosterStudent } from '../api'
+import { STATUSES, type AttendanceStatus, type RegisterStudent } from '../api'
 
 const tone: Record<AttendanceStatus, Tone> = { present: 'success', absent: 'danger', late: 'warning', leave: 'info' }
 
-type Props = { student: RosterStudent; status: AttendanceStatus; onChange: (id: string, s: AttendanceStatus) => void }
+type Props = { student: RegisterStudent; status: AttendanceStatus; onChange: (id: string, s: AttendanceStatus) => void }
 
 export const MarkRow = memo(function MarkRow({ student, status, onChange }: Props) {
   const { t } = useTranslation('attendance')
@@ -16,9 +16,9 @@ export const MarkRow = memo(function MarkRow({ student, status, onChange }: Prop
   return (
     <View style={s.row}>
       <AppText variant="subtitle">
-        {student.rollNo}. {student.name}
+        {student.rollNumber}. {student.displayName}
       </AppText>
-      <View style={s.choices} accessibilityRole="radiogroup" accessibilityLabel={student.name}>
+      <View style={s.choices} accessibilityRole="radiogroup" accessibilityLabel={student.displayName}>
         {STATUSES.map(st => (
           <StatusChip
             key={st}
@@ -26,7 +26,7 @@ export const MarkRow = memo(function MarkRow({ student, status, onChange }: Prop
             tone={tone[st]}
             label={t(st)}
             selected={st === status}
-            accessibilityLabel={t('markAs', { name: student.name, status: t(st) })}
+            accessibilityLabel={t('markAs', { name: student.displayName, status: t(st) })}
             onPress={() => onChange(student.studentId, st)}
           />
         ))}

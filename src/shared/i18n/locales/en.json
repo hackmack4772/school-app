@@ -74,7 +74,9 @@
     "attendanceCard": "Attendance",
     "attendanceBody": "This month's attendance.",
     "feesCard": "Fees",
-    "feesBody": "Upcoming and overdue fees."
+    "feesBody": "Upcoming and overdue fees.",
+    "childrenTitle": "Your children",
+    "childSchool": "{{section}} · {{school}}"
   },
   "attendance": {
     "title": "Attendance",
@@ -91,7 +93,10 @@
     "saved": "Register saved",
     "savedOffline": "Saved on phone, will send when online",
     "pending": "Waiting to send",
-    "summary": "{{present}} present · {{absent}} absent · {{late}} late · {{leave}} leave"
+    "summary": "{{present}} present · {{absent}} absent · {{late}} late · {{leave}} leave",
+    "submittedAt": "Submitted {{time}}",
+    "studentCount_one": "{{count}} student",
+    "studentCount_other": "{{count}} students"
   },
   "offline": {
     "pendingCount_one": "{{count}} item waiting to send",

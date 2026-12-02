@@ -4,7 +4,6 @@ export const P = {
   attendanceRead: 'attendance.section.read',
   feesRead: 'fees.invoice.read',
   feesPayOnline: 'fees.payment.pay_online',
-  // TODO(backend): proposed keys, not in the catalogue yet; tabs using them stay hidden until they are granted
   messagesRead: 'comm.message.read',
   calendarRead: 'calendar.event.read',
   childRead: 'people.child.read',

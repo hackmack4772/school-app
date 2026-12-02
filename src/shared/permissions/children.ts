@@ -1,10 +1,18 @@
-// A parent's children in the current school (one login, several children).
-export type Child = { studentId: string; name: string; className: string }
+// GET /me/children: a guardian's children across every organisation (one login, several children).
+import { apiRequest } from '@/shared/api'
 
-// TODO(backend): replace with GET /schools/:schoolId/me/children when the guardian endpoint exists
-export async function fetchMyChildren(_schoolId: string): Promise<Child[]> {
-  return [
-    { studentId: '7c9e6679-0000-4000-8000-000000000101', name: 'Anaya', className: 'Class 3 A' },
-    { studentId: '7c9e6679-0000-4000-8000-000000000102', name: 'Vihaan', className: 'Class 6 B' },
-  ]
+export type Child = {
+  organisationId: string
+  schoolId: string
+  schoolName: string
+  studentId: string
+  displayName: string
+  sectionName: string
 }
+
+export async function fetchMyChildren(): Promise<Child[]> {
+  return (await apiRequest<{ items: Child[] }>('/me/children')).items
+}
+
+// "Aarav Sharma · 9-B"
+export const childLabel = (c: Child) => (c.sectionName ? `${c.displayName} · ${c.sectionName}` : c.displayName)

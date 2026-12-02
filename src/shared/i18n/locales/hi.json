@@ -74,7 +74,9 @@
     "attendanceCard": "उपस्थिति",
     "attendanceBody": "इस महीने की उपस्थिति।",
     "feesCard": "शुल्क",
-    "feesBody": "आने वाले और बकाया शुल्क।"
+    "feesBody": "आने वाले और बकाया शुल्क।",
+    "childrenTitle": "आपके बच्चे",
+    "childSchool": "{{section}} · {{school}}"
   },
   "attendance": {
     "title": "उपस्थिति",
@@ -91,7 +93,10 @@
     "saved": "रजिस्टर सहेजा गया",
     "savedOffline": "फ़ोन पर सहेजा गया, ऑनलाइन होने पर भेजा जाएगा",
     "pending": "भेजने की प्रतीक्षा में",
-    "summary": "{{present}} उपस्थित · {{absent}} अनुपस्थित · {{late}} देर से · {{leave}} छुट्टी"
+    "summary": "{{present}} उपस्थित · {{absent}} अनुपस्थित · {{late}} देर से · {{leave}} छुट्टी",
+    "submittedAt": "{{time}} को जमा किया गया",
+    "studentCount_one": "{{count}} छात्र",
+    "studentCount_other": "{{count}} छात्र"
   },
   "offline": {
     "pendingCount_one": "{{count}} आइटम भेजने की प्रतीक्षा में",

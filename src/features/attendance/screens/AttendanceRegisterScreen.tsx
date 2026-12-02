@@ -5,10 +5,12 @@ import { useTranslation } from 'react-i18next'
 import { useCurrentContext } from '@/shared/permissions'
 import { makeStyles } from '@/shared/theme'
 import { Button, ErrorState, LoadingSkeleton, Screen, useBreakpoint } from '@/shared/ui'
-import type { RosterStudent } from '../api'
+import type { RegisterStudent } from '../api'
 import { MarkRow } from '../components/MarkRow'
 import { RegisterSummary } from '../components/RegisterSummary'
-import { today, useRegister, useRoster, useSaveAttendance } from '../hooks'
+import { today, usePendingMarks, useRegister, useRegisterQuery, useSaveAttendance } from '../hooks'
+
+const NO_STUDENTS: RegisterStudent[] = []
 
 export function AttendanceRegisterScreen({ sectionId }: { sectionId: string }) {
   const { t } = useTranslation()
@@ -16,20 +18,21 @@ export function AttendanceRegisterScreen({ sectionId }: { sectionId: string }) {
   const { columns } = useBreakpoint()
   const schoolId = useCurrentContext().current?.schoolId ?? null
   const date = today()
-  const roster = useRoster(schoolId, sectionId, date)
-  const students = roster.data ?? []
-  const register = useRegister(students.map(st => st.studentId))
-  const { save, saving, saved, pending } = useSaveAttendance(schoolId, sectionId, date)
+  const query = useRegisterQuery(schoolId, sectionId, date)
+  const pendingMarks = usePendingMarks(sectionId, date)
+  const register = useRegister(query.data?.students ?? NO_STUDENTS, pendingMarks)
+  const { save, saving, saved } = useSaveAttendance(schoolId, sectionId, date, !!pendingMarks)
 
   const renderItem = useCallback(
-    ({ item }: { item: RosterStudent }) => (
+    ({ item }: { item: RegisterStudent }) => (
       <MarkRow student={item} status={register.statusOf(item.studentId)} onChange={register.setStatus} />
     ),
     [register],
   )
 
-  if (roster.isPending) return <LoadingSkeleton lines={6} />
-  if (roster.isError) return <ErrorState error={roster.error} onRetry={() => void roster.refetch()} />
+  if (query.isPending) return <LoadingSkeleton lines={6} />
+  // A failed refresh (e.g. offline) keeps showing the last register we have
+  if (!query.data) return <ErrorState error={query.error} onRetry={() => void query.refetch()} />
 
   return (
     <Screen
@@ -40,13 +43,13 @@ export function AttendanceRegisterScreen({ sectionId }: { sectionId: string }) {
           testID="save-register"
           label={t('common:save')}
           busy={saving}
-          onPress={() => void save(register.list, `${t('attendance:title')} · ${date}`)}
+          onPress={() => void save(register.list, `${t('attendance:title')} · ${query.data.sectionName} · ${date}`)}
         />
       }
     >
       <FlatList
         key={columns} // numColumns cannot change on the fly
-        data={students}
+        data={query.data.students}
         keyExtractor={st => st.studentId}
         numColumns={columns}
         renderItem={renderItem}
@@ -56,8 +59,9 @@ export function AttendanceRegisterScreen({ sectionId }: { sectionId: string }) {
         ListHeaderComponent={
           <RegisterSummary
             date={date}
+            submittedAt={query.data.submittedAt}
             marks={register.list}
-            pending={pending}
+            pending={!!pendingMarks}
             saved={saved}
             onAllPresent={register.allPresent}
           />

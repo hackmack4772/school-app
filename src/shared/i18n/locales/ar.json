@@ -78,7 +78,9 @@
     "attendanceCard": "الحضور",
     "attendanceBody": "حضور هذا الشهر.",
     "feesCard": "الرسوم",
-    "feesBody": "الرسوم القادمة والمتأخرة."
+    "feesBody": "الرسوم القادمة والمتأخرة.",
+    "childrenTitle": "أطفالك",
+    "childSchool": "{{section}} · {{school}}"
   },
   "attendance": {
     "title": "الحضور",
@@ -95,7 +97,14 @@
     "saved": "تم حفظ السجل",
     "savedOffline": "حُفظ على الهاتف، وسيُرسل عند الاتصال",
     "pending": "بانتظار الإرسال",
-    "summary": "{{present}} حاضر · {{absent}} غائب · {{late}} متأخر · {{leave}} إجازة"
+    "summary": "{{present}} حاضر · {{absent}} غائب · {{late}} متأخر · {{leave}} إجازة",
+    "submittedAt": "أُرسل في {{time}}",
+    "studentCount_zero": "لا يوجد طلاب",
+    "studentCount_one": "طالب واحد",
+    "studentCount_two": "طالبان",
+    "studentCount_few": "{{count}} طلاب",
+    "studentCount_many": "{{count}} طالبًا",
+    "studentCount_other": "{{count}} طالب"
   },
   "offline": {
     "pendingCount_zero": "لا توجد عناصر بانتظار الإرسال",

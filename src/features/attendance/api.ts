@@ -1,11 +1,32 @@
-// Attendance API: the register save goes through the outbox (works offline, sent once per Idempotency-Key).
+// Attendance API (contract: school-backend/docs/contracts/people-module.md): sections, register, and the save via the outbox.
+import { apiRequest } from '@/shared/api'
 import { outbox } from '@/shared/offline'
 
 export const STATUSES = ['present', 'absent', 'late', 'leave'] as const
 export type AttendanceStatus = (typeof STATUSES)[number]
 export type Mark = { studentId: string; status: AttendanceStatus }
-export type RosterStudent = { studentId: string; name: string; rollNo: number }
-export type Section = { sectionId: string; name: string }
+
+// GET /schools/{schoolId}/sections?mine=true
+export type Section = { sectionId: string; name: string; studentCount: number; isClassTeacher: boolean }
+type Page<T> = { items: T[]; nextCursor: string | null }
+
+// GET /schools/{schoolId}/sections/{sectionId}/attendance?date=
+export type RegisterStudent = {
+  studentId: string
+  displayName: string
+  firstName: string
+  lastName: string
+  rollNumber: number
+  admissionNumber: string
+  status: AttendanceStatus | null // null = not marked yet
+}
+export type Register = {
+  sectionId: string
+  sectionName: string
+  date: string
+  submittedAt: string | null
+  students: RegisterStudent[]
+}
 
 // One register per section per day: a second save of the same day replaces the queued one
 export const registerKey = (sectionId: string, date: string) => `attendance:${sectionId}:${date}`
@@ -28,25 +49,21 @@ export async function queueAttendance(input: {
   return item
 }
 
-// TODO(backend): replace with GET /schools/:schoolId/sections/:sectionId/roster?date= when it is built
-export async function fetchRoster(_schoolId: string, _sectionId: string, _date: string): Promise<RosterStudent[]> {
-  return MOCK_ROSTER
+export function fetchRegister(schoolId: string, sectionId: string, date: string): Promise<Register> {
+  return apiRequest<Register>(`/schools/${schoolId}/sections/${sectionId}/attendance?date=${encodeURIComponent(date)}`)
 }
 
-// TODO(backend): replace with the teacher's sections endpoint when it is built
-export async function fetchMySections(_schoolId: string): Promise<Section[]> {
-  return MOCK_SECTIONS
+// The caller's class-teacher sections, all pages
+export async function fetchMySections(schoolId: string): Promise<Section[]> {
+  const items: Section[] = []
+  let cursor: string | null = null
+  do {
+    const after: string = cursor ? `&cursor=${encodeURIComponent(cursor)}` : ''
+    const page: Page<Section> = await apiRequest<Page<Section>>(
+      `/schools/${schoolId}/sections?mine=true&limit=100${after}`,
+    )
+    items.push(...page.items)
+    cursor = page.nextCursor
+  } while (cursor)
+  return items
 }
-
-const MOCK_SECTIONS: Section[] = [
-  { sectionId: '5b1f0c2e-0000-4000-8000-000000000a01', name: 'Class 5 A' },
-  { sectionId: '5b1f0c2e-0000-4000-8000-000000000a02', name: 'Class 6 B' },
-]
-
-const MOCK_ROSTER: RosterStudent[] = [
-  { studentId: '7c9e6679-0000-4000-8000-000000000001', name: 'Aarav Sharma', rollNo: 1 },
-  { studentId: '7c9e6679-0000-4000-8000-000000000002', name: 'Diya Patel', rollNo: 2 },
-  { studentId: '7c9e6679-0000-4000-8000-000000000003', name: 'Ishaan Reddy', rollNo: 3 },
-  { studentId: '7c9e6679-0000-4000-8000-000000000004', name: 'Meera Nair', rollNo: 4 },
-  { studentId: '7c9e6679-0000-4000-8000-000000000005', name: 'Kabir Singh', rollNo: 5 },
-]

@@ -49,8 +49,8 @@ describe('contextsOf', () => {
           organisationId: 'o1',
           name: 'Greenfield',
           schools: [
-            { schoolId: '*', permissions: [P.attendanceRead] },
-            { schoolId: 's1', permissions: [P.attendanceMark] },
+            { schoolId: '*', name: null, permissions: [P.attendanceRead] },
+            { schoolId: 's1', name: 'Greenfield Public School', permissions: [P.attendanceMark] },
           ],
         },
       ],
@@ -60,6 +60,7 @@ describe('contextsOf', () => {
         organisationId: 'o1',
         organisationName: 'Greenfield',
         schoolId: 's1',
+        schoolName: 'Greenfield Public School',
         permissions: [P.attendanceRead, P.attendanceMark],
       },
     ])

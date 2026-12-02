@@ -13,7 +13,7 @@ export function SectionsScreen() {
   const s = useStyles()
   const sections = useMySections(useCurrentContext().current?.schoolId ?? null)
   if (sections.isPending) return <LoadingSkeleton />
-  if (sections.isError) return <ErrorState error={sections.error} onRetry={() => void sections.refetch()} />
+  if (!sections.data) return <ErrorState error={sections.error} onRetry={() => void sections.refetch()} />
   return (
     <Screen scroll={false} padded={false}>
       <FlatList
@@ -34,6 +34,7 @@ export function SectionsScreen() {
           <ListItem
             testID={`section-${item.sectionId}`}
             title={item.name}
+            subtitle={t('studentCount', { count: item.studentCount })}
             onPress={() => router.push({ pathname: '/attendance/[sectionId]', params: { sectionId: item.sectionId } })}
           />
         )}

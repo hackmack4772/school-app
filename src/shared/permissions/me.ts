@@ -8,7 +8,10 @@ export const MeSchema = z.object({
     z.object({
       organisationId: z.string(),
       name: z.string(),
-      schools: z.array(z.object({ schoolId: z.string(), permissions: z.array(z.string()) })), // '*' = organisation-wide
+      // '*' = organisation-wide, its name is null
+      schools: z.array(
+        z.object({ schoolId: z.string(), name: z.string().nullable(), permissions: z.array(z.string()) }),
+      ),
     }),
   ),
 })
@@ -19,6 +22,7 @@ export type AppContext = {
   organisationId: string
   organisationName: string
   schoolId: string | null // null when the person only has organisation-wide access
+  schoolName: string | null
   permissions: string[]
 }
 
@@ -27,10 +31,12 @@ export function contextsOf(me: Me): AppContext[] {
     const orgWide = o.schools.find(s => s.schoolId === '*')?.permissions ?? []
     const schools = o.schools.filter(s => s.schoolId !== '*')
     const base = { organisationId: o.organisationId, organisationName: o.name }
-    if (schools.length === 0) return orgWide.length ? [{ ...base, schoolId: null, permissions: orgWide }] : []
+    if (schools.length === 0)
+      return orgWide.length ? [{ ...base, schoolId: null, schoolName: null, permissions: orgWide }] : []
     return schools.map(s => ({
       ...base,
       schoolId: s.schoolId,
+      schoolName: s.name,
       permissions: [...new Set([...orgWide, ...s.permissions])],
     }))
   })
