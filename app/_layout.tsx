@@ -1,0 +1,89 @@
+// Root: providers, global error boundary, toasts, and a stack that only exposes signed-in routes with a session.
+import { useEffect, useState, type ReactNode } from 'react'
+import { Stack } from 'expo-router'
+import { DarkTheme, DefaultTheme, ThemeProvider as NavigationTheme } from '@react-navigation/native'
+import { QueryClientProvider } from '@tanstack/react-query'
+import { SafeAreaProvider } from 'react-native-safe-area-context'
+import { useTranslation } from 'react-i18next'
+import { usePushRegistration } from '@/features/notifications/hooks'
+import { RestoringScreen } from '@/features/auth/screens/RestoringScreen'
+import { createQueryClient } from '@/shared/api'
+import { AuthProvider, useAuth } from '@/shared/auth'
+import { restoreLanguage } from '@/shared/i18n' // also initialises i18next
+import { AppBar } from '@/shared/layout'
+import { useOutboxSync } from '@/shared/offline'
+import { PermissionsProvider } from '@/shared/permissions'
+import { ThemeProvider, useTheme } from '@/shared/theme'
+import { useBrandColor } from '@/shared/theme/brand'
+import { ToastHost } from '@/shared/ui'
+
+export { AppErrorBoundary as ErrorBoundary } from '@/shared/ui'
+
+export default function RootLayout() {
+  const [queryClient] = useState(createQueryClient)
+  useEffect(() => void restoreLanguage(), [])
+  return (
+    <SafeAreaProvider>
+      <QueryClientProvider client={queryClient}>
+        <AuthProvider>
+          <PermissionsProvider>
+            <BrandedTheme>
+              <RootStack />
+              <ToastHost />
+            </BrandedTheme>
+          </PermissionsProvider>
+        </AuthProvider>
+      </QueryClientProvider>
+    </SafeAreaProvider>
+  )
+}
+
+// The organisation's brand colour replaces the default primary colour
+function BrandedTheme({ children }: { children: ReactNode }) {
+  return (
+    <ThemeProvider brandColor={useBrandColor()}>
+      <NavigationColors>{children}</NavigationColors>
+    </ThemeProvider>
+  )
+}
+
+// Navigation containers (screen backgrounds, tab bar) follow the same tokens
+function NavigationColors({ children }: { children: ReactNode }) {
+  const t = useTheme()
+  const base = t.dark ? DarkTheme : DefaultTheme
+  const colors = {
+    ...base.colors,
+    primary: t.colors.primary,
+    background: t.colors.background,
+    card: t.colors.surface,
+    text: t.colors.text,
+    border: t.colors.border,
+  }
+  return <NavigationTheme value={{ ...base, colors }}>{children}</NavigationTheme>
+}
+
+function RootStack() {
+  const { t } = useTranslation()
+  const { status, personId } = useAuth()
+  useOutboxSync(personId)
+  usePushRegistration(status === 'signedIn')
+  if (status === 'loading') return <RestoringScreen />
+  const signedIn = status === 'signedIn'
+  return (
+    <Stack
+      screenOptions={{
+        header: ({ options, navigation, back }) => (
+          <AppBar title={options.title ?? ''} onBack={back ? navigation.goBack : undefined} />
+        ),
+      }}
+    >
+      <Stack.Protected guard={signedIn}>
+        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+        <Stack.Screen name="attendance/[sectionId]" options={{ title: t('attendance:registerTitle') }} />
+      </Stack.Protected>
+      <Stack.Protected guard={!signedIn}>
+        <Stack.Screen name="(auth)/login" options={{ headerShown: false }} />
+      </Stack.Protected>
+    </Stack>
+  )
+}

@@ -1,0 +1,24 @@
+# Quality gate for every pull request: format, lint, types, translations, tests, Expo health and a bundle build.
+name: ci
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    env:
+      EXPO_PUBLIC_API_URL: http://localhost:3000
+      EXPO_PUBLIC_OIDC_ISSUER: http://localhost:8080/realms/school
+      EXPO_PUBLIC_OIDC_CLIENT_ID: school-app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version-file: .nvmrc, cache: npm }
+      - run: npm ci
+      - run: npm run check
+      - name: Expo doctor (SDK version alignment, config)
+        run: npx expo-doctor
+      - name: Bundle the app (catches import and Metro errors tsc cannot see)
+        run: npx expo export --platform android --output-dir dist
