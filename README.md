@@ -5,6 +5,10 @@ expo-router, React Query, Keycloak sign-in (authorization code + PKCE) and an of
 
 ## Quick start
 
+> Running the whole platform (backend, web and this app) on one machine: follow
+> [school-backend/docs/local-development.md](https://github.com/hackmack4772/school-backend/blob/main/docs/local-development.md).
+> It covers the phone address, the Keycloak issuer setting and the demo sign-ins.
+
 Prerequisites: Node 22 (`nvm use`), the Expo Go app or a development build on your phone, and the backend
 running (`school-backend`: `docker compose up -d`, then `npm run migrate && npm run seed:dev && npm run dev:api`).
 
