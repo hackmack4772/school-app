@@ -3,6 +3,7 @@ import { Tabs } from 'expo-router'
 import { Feather } from '@expo/vector-icons'
 import { useTranslation } from 'react-i18next'
 import { NoRoleScreen } from '@/features/auth/screens/NoRoleScreen'
+import { useUnreadCount } from '@/features/notifications/hooks'
 import { AppBar } from '@/shared/layout'
 import { ALL_TAB_NAMES, tabsFor, useCurrentContext, useMe } from '@/shared/permissions'
 import { useTheme } from '@/shared/theme'
@@ -13,6 +14,7 @@ export default function TabsLayout() {
   const theme = useTheme()
   const me = useMe()
   const { current, role } = useCurrentContext()
+  const unread = useUnreadCount(role === 'parent') // badge on the parent notifications tab
 
   if (!current && me.isPending) return <Loading />
   if (!current && me.isError) return <ErrorState error={me.error} onRetry={() => void me.refetch()} />
@@ -38,6 +40,7 @@ export default function TabsLayout() {
             title: t(tab.titleKey),
             tabBarAccessibilityLabel: t(tab.titleKey),
             tabBarIcon: ({ color, size }) => <Feather name={tab.icon} color={String(color)} size={size} />,
+            tabBarBadge: role === 'parent' && tab.name === 'messages' && unread > 0 ? unread : undefined,
           }}
         />
       ))}

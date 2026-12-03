@@ -1,11 +1,13 @@
-// A row with title, optional subtitle and trailing element; shows a chevron when tappable.
-import type { ReactNode } from 'react'
+// A row with an optional leading icon, title, optional subtitle and trailing element; shows a chevron when tappable.
+import type { ComponentProps, ReactNode } from 'react'
 import { I18nManager, Pressable, View } from 'react-native'
 import { Feather } from '@expo/vector-icons'
-import { makeStyles, useTheme } from '@/shared/theme'
+import { makeStyles, useTheme, type Colors } from '@/shared/theme'
 import { AppText } from './Text'
 
 type Props = {
+  icon?: ComponentProps<typeof Feather>['name']
+  iconColor?: keyof Colors
   title: string
   subtitle?: string
   trailing?: ReactNode
@@ -14,7 +16,16 @@ type Props = {
   testID?: string
 }
 
-export function ListItem({ title, subtitle, trailing, onPress, selected, testID }: Props) {
+export function ListItem({
+  icon,
+  iconColor = 'textMuted',
+  title,
+  subtitle,
+  trailing,
+  onPress,
+  selected,
+  testID,
+}: Props) {
   const s = useStyles()
   const t = useTheme()
   return (
@@ -27,6 +38,9 @@ export function ListItem({ title, subtitle, trailing, onPress, selected, testID 
       onPress={onPress}
       style={({ pressed }) => [s.row, (pressed || selected) && s.active]}
     >
+      {icon ? (
+        <Feather testID={testID && `${testID}-icon`} name={icon} size={t.layout.iconSize} color={t.colors[iconColor]} />
+      ) : null}
       <View style={s.text}>
         <AppText variant="subtitle">{title}</AppText>
         {subtitle ? (

@@ -38,19 +38,20 @@ export function usePendingMarks(sectionId: string, date: string): Mark[] | null 
   return (item?.body as { marks?: Mark[] } | undefined)?.marks ?? null
 }
 
-// Local register state: saved (or unsent) marks first, unmarked students start present
+// Local register state: saved (or unsent) marks first, then approved leave, other unmarked students start present
 export function useRegister(students: RegisterStudent[], pendingMarks: Mark[] | null) {
   const [changed, setChanged] = useState<Record<string, AttendanceStatus>>({})
   const base = useMemo(() => {
     const m: Record<string, AttendanceStatus> = {}
-    students.forEach(st => (m[st.studentId] = st.status ?? 'present'))
+    students.forEach(st => (m[st.studentId] = st.status ?? st.suggested ?? 'present'))
     pendingMarks?.forEach(pm => (m[pm.studentId] = pm.status))
     return m
   }, [students, pendingMarks])
   const statusOf = useCallback((id: string) => changed[id] ?? base[id] ?? 'present', [changed, base])
   const setStatus = useCallback((id: string, s: AttendanceStatus) => setChanged(m => ({ ...m, [id]: s })), [])
+  // Everyone present except students on approved leave; the teacher then taps the exceptions
   const allPresent = useCallback(
-    () => setChanged(Object.fromEntries(students.map(st => [st.studentId, 'present' as const]))),
+    () => setChanged(Object.fromEntries(students.map(st => [st.studentId, st.suggested ?? 'present']))),
     [students],
   )
   const list: Mark[] = students.map(st => ({ studentId: st.studentId, status: statusOf(st.studentId) }))

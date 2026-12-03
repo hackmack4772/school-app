@@ -28,7 +28,8 @@
     "rate-limited": "بہت زیادہ درخواستیں ہو گئیں۔ براہ کرم تھوڑی دیر رک کر دوبارہ کوشش کریں۔",
     "conflict": "کسی اور نے اسے پہلے بدل دیا ہے۔ دوبارہ لوڈ کریں اور پھر کوشش کریں۔",
     "server": "اسکول کے سرور میں کوئی مسئلہ ہے۔ براہ کرم بعد میں کوشش کریں۔",
-    "unknown": "کچھ غلط ہو گیا۔ براہ کرم دوبارہ کوشش کریں۔"
+    "unknown": "کچھ غلط ہو گیا۔ براہ کرم دوبارہ کوشش کریں۔",
+    "attendance-locked": "یہ رجسٹر مقفل ہے۔ درستی کے لیے دفتر سے کہیں۔"
   },
   "auth": {
     "tagline": "آپ کے اسکول کی حاضری، فیس اور پیغامات، ایک ہی ایپ میں",
@@ -60,7 +61,8 @@
     "switchChild": "بچہ بدلیں",
     "currentSchool": "اسکول: {{name}}",
     "currentChild": "بچہ: {{name}}",
-    "noAccess": "آپ کو اس اسکرین تک رسائی حاصل نہیں ہے۔"
+    "noAccess": "آپ کو اس اسکرین تک رسائی حاصل نہیں ہے۔",
+    "notifications": "اطلاعات"
   },
   "home": {
     "teacherTitle": "آج",
@@ -76,7 +78,21 @@
     "feesCard": "فیس",
     "feesBody": "آنے والی اور بقایا فیس۔",
     "childrenTitle": "آپ کے بچے",
-    "childSchool": "{{section}} · {{school}}"
+    "childSchool": "{{section}} · {{school}}",
+    "leaveCard": "چھٹی",
+    "leaveBody": "چھٹی کی درخواست دیں اور اسکول کا جواب دیکھیں۔",
+    "timetableLink": "ٹائم ٹیبل"
+  },
+  "timetable": {
+    "title": "ٹائم ٹیبل",
+    "todayTitle": "آج کی کلاسیں",
+    "now": "ابھی",
+    "period": "پیریڈ {{label}}",
+    "room": "کمرہ {{name}}",
+    "dayOff": "آج کوئی کلاس نہیں",
+    "dayOffBody": "آج آپ کے ٹائم ٹیبل میں کوئی پیریڈ نہیں ہے۔",
+    "empty": "ابھی کوئی ٹائم ٹیبل نہیں",
+    "emptyBody": "اسکول نے اس کلاس کا ٹائم ٹیبل ابھی شائع نہیں کیا۔"
   },
   "attendance": {
     "title": "حاضری",
@@ -93,10 +109,16 @@
     "saved": "رجسٹر محفوظ ہو گیا",
     "savedOffline": "فون پر محفوظ ہے، آن لائن ہونے پر بھیج دیا جائے گا",
     "pending": "بھیجے جانے کا انتظار ہے",
-    "summary": "{{present}} حاضر · {{absent}} غیر حاضر · {{late}} دیر سے · {{leave}} چھٹی",
+    "summary": "{{present}} حاضر · {{absent}} غیر حاضر · {{late}} دیر سے · {{halfDay}} آدھا دن · {{leave}} چھٹی · {{medicalLeave}} طبی چھٹی · {{onDuty}} ڈیوٹی پر",
     "submittedAt": "{{time}} پر جمع کیا گیا",
     "studentCount_one": "{{count}} طالب علم",
-    "studentCount_other": "{{count}} طلبہ"
+    "studentCount_other": "{{count}} طلبہ",
+    "half_day": "آدھا دن",
+    "medical_leave": "طبی چھٹی",
+    "on_duty": "ڈیوٹی پر",
+    "suggested": "منظور شدہ: {{status}}",
+    "locked": "مقفل",
+    "lockedBody": "یہ رجسٹر مقفل ہے اور یہاں تبدیل نہیں ہو سکتا۔ درستی کے لیے دفتر سے کہیں۔"
   },
   "offline": {
     "pendingCount_one": "{{count}} آئٹم بھیجے جانے کے انتظار میں ہے",
@@ -116,5 +138,86 @@
     "themeSystem": "سسٹم",
     "themeLight": "روشن",
     "themeDark": "تاریک"
+  },
+  "notifications": {
+    "title": "اطلاعات",
+    "empty": "کوئی اطلاع نہیں",
+    "emptyBody": "غیر حاضری کی اطلاعات، چھٹی کے فیصلے اور اسکول کے اعلانات یہاں دکھائی دیں گے۔",
+    "unread": "نئی",
+    "emergency": "ہنگامی",
+    "emergencyBanner": "اسکول کا ہنگامی اعلان",
+    "announcementTitle": "اعلان"
+  },
+  "leave": {
+    "title": "چھٹی",
+    "requestTitle": "چھٹی کی درخواست",
+    "from": "سے",
+    "to": "تک",
+    "reason": "وجہ",
+    "datePlaceholder": "YYYY-MM-DD، مثلاً 2026-12-08",
+    "reasonPlaceholder": "مثلاً شہر سے باہر خاندانی شادی",
+    "submit": "درخواست بھیجیں",
+    "queued": "چھٹی کی درخواست محفوظ ہو گئی؛ آن لائن ہوتے ہی بھیج دی جائے گی",
+    "listTitle": "درخواستیں",
+    "waiting": "بھیجے جانے کا انتظار ہے",
+    "none": "ابھی تک چھٹی کی کوئی درخواست نہیں۔",
+    "noChild": "آپ کے اکاؤنٹ سے کوئی بچہ منسلک نہیں",
+    "range": "{{from}} سے {{to}} تک",
+    "pending": "زیر غور",
+    "approved": "منظور",
+    "rejected": "نامنظور",
+    "invalidDate": "تاریخ YYYY-MM-DD کی شکل میں لکھیں",
+    "toBeforeFrom": "آخری تاریخ شروع کی تاریخ سے پہلے ہے",
+    "reasonRequired": "وجہ لکھیں"
+  },
+  "messages": {
+    "title": "عنوان",
+    "announcement": "اعلان",
+    "new": "نیا اعلان",
+    "newTitle": "نیا اعلان",
+    "empty": "ابھی کوئی اعلان نہیں",
+    "emptyBody": "اپنے سیکشن یا گروپ کو بھیجے گئے اعلانات یہاں دکھائی دیں گے۔",
+    "waiting": "فون میں محفوظ",
+    "readBy": "{{total}} میں سے {{read}} نے پڑھا",
+    "status": {
+      "pending_approval": "منظوری کا انتظار",
+      "sent": "بھیج دیا گیا",
+      "rejected": "مسترد",
+      "withdrawn": "واپس لیا گیا"
+    },
+    "audience": "کسے بھیجیں",
+    "audiencePlaceholder": "اپنا سیکشن یا گروپ چنیں",
+    "audienceOption": "{{label}}، {{count}} وصول کنندگان",
+    "body": "پیغام",
+    "bodyPlaceholder": "پورا اعلان لکھیں",
+    "titlePlaceholder": "مختصر عنوان، جیسے جمعہ کو پکنک",
+    "send": "بھیجیں",
+    "queued": "فون میں محفوظ، آن لائن ہونے پر بھیج دیا جائے گا",
+    "noAudience": "بھیجنے کے لیے کوئی نہیں",
+    "noAudienceBody": "آپ صرف ان سیکشنز یا گروپس کو اعلان بھیج سکتے ہیں جنہیں آپ پڑھاتے ہیں۔",
+    "audienceRequired": "چنیں کہ کسے بھیجنا ہے",
+    "titleRequired": "عنوان لکھیں",
+    "titleTooLong": "120 یا کم حروف رکھیں",
+    "bodyRequired": "پیغام لکھیں",
+    "bodyTooLong": "4000 یا کم حروف رکھیں"
+  },
+  "calendar": {
+    "empty": "آگے کچھ نہیں ہے",
+    "emptyBody": "اگلے 90 دنوں کے پروگرام اور چھٹیاں یہاں نظر آتی ہیں۔",
+    "allDay": "پورا دن",
+    "range": "{{from}} – {{to}}",
+    "holiday": "چھٹی",
+    "cancelled": "منسوخ",
+    "cancelledReason": "منسوخ: {{reason}}",
+    "forChildren": "{{names}} کے لیے",
+    "kinds": {
+      "exam": "امتحان",
+      "ptm": "والدین اساتذہ میٹنگ",
+      "sports": "کھیل",
+      "trip": "سیر",
+      "function": "تقریب",
+      "holiday_note": "چھٹی کی اطلاع",
+      "other": "دیگر"
+    }
   }
 }

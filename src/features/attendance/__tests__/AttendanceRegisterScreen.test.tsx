@@ -2,7 +2,7 @@ import '@/shared/i18n'
 import { fireEvent, render, screen, waitFor } from '@testing-library/react-native'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { outbox } from '@/shared/offline'
-import { registerKey, type Register } from '../api'
+import { registerKey, STATUSES, type Register } from '../api'
 import { today } from '../hooks'
 import { AttendanceRegisterScreen } from '../screens/AttendanceRegisterScreen'
 
@@ -63,7 +63,9 @@ describe('AttendanceRegisterScreen', () => {
     expect(isSelected(`mark-${ROHAN}-absent`)).toBe(true)
     expect(isSelected(`mark-${MEERA}-late`)).toBe(true)
     expect(isSelected(`mark-${AARAV}-present`)).toBe(true) // unmarked starts present
-    expect(screen.getByText('1 present · 1 absent · 1 late · 0 leave')).toBeTruthy()
+    expect(
+      screen.getByText('1 present · 1 absent · 1 late · 0 half day · 0 leave · 0 medical leave · 0 on duty'),
+    ).toBeTruthy()
     expect(screen.getByTestId('submitted-at')).toBeTruthy()
   })
 
@@ -96,5 +98,46 @@ describe('AttendanceRegisterScreen', () => {
     expect(item!.ownerId).toBe('teacher-1')
     expect(item!.path).toBe('/schools/school-1/sections/section-1/attendance')
     expect(item!.body).toMatchObject({ marks: expect.arrayContaining([{ studentId: ROHAN, status: 'absent' }]) })
+  })
+
+  it('offers all seven statuses and keeps the everyone-present quick flow', async () => {
+    await renderScreen(register())
+    await screen.findByTestId(`mark-${AARAV}-present`)
+    STATUSES.forEach(st => expect(screen.getByTestId(`mark-${AARAV}-${st}`)).toBeTruthy())
+
+    await fireEvent.press(screen.getByTestId(`mark-${ROHAN}-medical_leave`))
+    await fireEvent.press(screen.getByTestId(`mark-${MEERA}-on_duty`))
+    expect(isSelected(`mark-${ROHAN}-medical_leave`)).toBe(true)
+    await fireEvent.press(screen.getByText('Mark all present'))
+    expect(isSelected(`mark-${ROHAN}-present`)).toBe(true)
+    expect(isSelected(`mark-${MEERA}-present`)).toBe(true)
+  })
+
+  it('pre-fills approved leave from suggested and shows it as a tag', async () => {
+    const withLeave = register()
+    withLeave.students[2]!.suggested = 'leave'
+    await renderScreen(withLeave)
+
+    expect(await screen.findByTestId(`suggested-${MEERA}`)).toBeTruthy()
+    expect(screen.getByText('Approved: Leave')).toBeTruthy()
+    expect(isSelected(`mark-${MEERA}-leave`)).toBe(true)
+    expect(screen.queryByTestId(`suggested-${ROHAN}`)).toBeNull()
+    // Everyone present keeps the student on approved leave
+    await fireEvent.press(screen.getByText('Mark all present'))
+    expect(isSelected(`mark-${MEERA}-leave`)).toBe(true)
+  })
+
+  it('shows a locked register read-only with no save and the office correction note', async () => {
+    const locked = register({ locked: true, submittedAt: '2026-07-06T03:45:00Z' })
+    locked.students[1]!.status = 'half_day'
+    await renderScreen(locked)
+
+    expect(await screen.findByTestId('locked-notice')).toBeTruthy()
+    expect(screen.getByText(/Ask the office for a correction/)).toBeTruthy()
+    expect(screen.getByTestId('register-locked')).toBeTruthy()
+    expect(screen.getByTestId(`status-${ROHAN}-half_day`)).toBeTruthy()
+    expect(screen.queryByTestId(`mark-${ROHAN}-absent`)).toBeNull()
+    expect(screen.queryByTestId('save-register')).toBeNull()
+    expect(screen.queryByText('Mark all present')).toBeNull()
   })
 })

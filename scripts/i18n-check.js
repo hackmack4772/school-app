@@ -2,7 +2,7 @@
 const fs = require('node:fs')
 const path = require('node:path')
 
-const dir = path.join(__dirname, '..', 'src', 'shared', 'i18n', 'locales')
+const dir = path.join(process.cwd(), 'src', 'shared', 'i18n', 'locales') // run from the repo root (npm run i18n:check)
 const PLURAL = /_(zero|one|two|few|many|other)$/
 const keysOf = (obj, prefix = '') =>
   Object.entries(obj).flatMap(([k, v]) =>

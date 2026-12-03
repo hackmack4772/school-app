@@ -28,7 +28,8 @@
     "rate-limited": "Too many requests. Please wait a moment and try again.",
     "conflict": "Someone else changed this first. Reload and try again.",
     "server": "The school server had a problem. Please try again later.",
-    "unknown": "Something went wrong. Please try again."
+    "unknown": "Something went wrong. Please try again.",
+    "attendance-locked": "This register is locked. Ask the office for a correction."
   },
   "auth": {
     "tagline": "Attendance, fees and messages for your school, in one app",
@@ -60,7 +61,8 @@
     "switchChild": "Switch child",
     "currentSchool": "School: {{name}}",
     "currentChild": "Child: {{name}}",
-    "noAccess": "You do not have access to this screen."
+    "noAccess": "You do not have access to this screen.",
+    "notifications": "Notifications"
   },
   "home": {
     "teacherTitle": "Today",
@@ -76,7 +78,21 @@
     "feesCard": "Fees",
     "feesBody": "Upcoming and overdue fees.",
     "childrenTitle": "Your children",
-    "childSchool": "{{section}} · {{school}}"
+    "childSchool": "{{section}} · {{school}}",
+    "leaveCard": "Leave",
+    "leaveBody": "Ask for leave and see the school’s answer.",
+    "timetableLink": "Timetable"
+  },
+  "timetable": {
+    "title": "Timetable",
+    "todayTitle": "Today’s classes",
+    "now": "Now",
+    "period": "Period {{label}}",
+    "room": "Room {{name}}",
+    "dayOff": "No classes today",
+    "dayOffBody": "Your timetable has no periods today.",
+    "empty": "No timetable yet",
+    "emptyBody": "The school has not published a timetable for this class."
   },
   "attendance": {
     "title": "Attendance",
@@ -93,10 +109,16 @@
     "saved": "Register saved",
     "savedOffline": "Saved on phone, will send when online",
     "pending": "Waiting to send",
-    "summary": "{{present}} present · {{absent}} absent · {{late}} late · {{leave}} leave",
+    "summary": "{{present}} present · {{absent}} absent · {{late}} late · {{halfDay}} half day · {{leave}} leave · {{medicalLeave}} medical leave · {{onDuty}} on duty",
     "submittedAt": "Submitted {{time}}",
     "studentCount_one": "{{count}} student",
-    "studentCount_other": "{{count}} students"
+    "studentCount_other": "{{count}} students",
+    "half_day": "Half day",
+    "medical_leave": "Medical leave",
+    "on_duty": "On duty",
+    "suggested": "Approved: {{status}}",
+    "locked": "Locked",
+    "lockedBody": "This register is locked and can no longer be changed here. Ask the office for a correction."
   },
   "offline": {
     "pendingCount_one": "{{count}} item waiting to send",
@@ -116,5 +138,86 @@
     "themeSystem": "System",
     "themeLight": "Light",
     "themeDark": "Dark"
+  },
+  "notifications": {
+    "title": "Notifications",
+    "empty": "No notifications",
+    "emptyBody": "Absence alerts, leave decisions and school announcements will appear here.",
+    "unread": "New",
+    "emergency": "Emergency",
+    "emergencyBanner": "Emergency announcement from the school",
+    "announcementTitle": "Announcement"
+  },
+  "leave": {
+    "title": "Leave",
+    "requestTitle": "Ask for leave",
+    "from": "From",
+    "to": "To",
+    "reason": "Reason",
+    "datePlaceholder": "YYYY-MM-DD, e.g. 2026-12-08",
+    "reasonPlaceholder": "e.g. Family wedding out of town",
+    "submit": "Send request",
+    "queued": "Leave request saved; it is sent as soon as you are online",
+    "listTitle": "Requests",
+    "waiting": "Waiting to send",
+    "none": "No leave requests yet.",
+    "noChild": "No child linked to your account",
+    "range": "{{from}} to {{to}}",
+    "pending": "Pending",
+    "approved": "Approved",
+    "rejected": "Rejected",
+    "invalidDate": "Enter a date as YYYY-MM-DD",
+    "toBeforeFrom": "The end date is before the start date",
+    "reasonRequired": "Enter a reason"
+  },
+  "messages": {
+    "title": "Title",
+    "announcement": "Announcement",
+    "new": "New announcement",
+    "newTitle": "New announcement",
+    "empty": "No announcements yet",
+    "emptyBody": "Announcements you send to your section or group will appear here.",
+    "waiting": "Saved on phone",
+    "readBy": "Read by {{read}} of {{total}}",
+    "status": {
+      "pending_approval": "Waiting for approval",
+      "sent": "Sent",
+      "rejected": "Rejected",
+      "withdrawn": "Withdrawn"
+    },
+    "audience": "Send to",
+    "audiencePlaceholder": "Choose your section or group",
+    "audienceOption": "{{label}}, {{count}} recipients",
+    "body": "Message",
+    "bodyPlaceholder": "Write the full announcement",
+    "titlePlaceholder": "Short title, e.g. Picnic on Friday",
+    "send": "Send",
+    "queued": "Saved on phone, will send when online",
+    "noAudience": "Nobody to send to",
+    "noAudienceBody": "You can send announcements only to sections or groups you teach.",
+    "audienceRequired": "Choose who receives it",
+    "titleRequired": "Enter a title",
+    "titleTooLong": "Use 120 characters or fewer",
+    "bodyRequired": "Enter the message",
+    "bodyTooLong": "Use 4000 characters or fewer"
+  },
+  "calendar": {
+    "empty": "Nothing coming up",
+    "emptyBody": "Events and holidays for the next 90 days show here.",
+    "allDay": "All day",
+    "range": "{{from}} – {{to}}",
+    "holiday": "Holiday",
+    "cancelled": "Cancelled",
+    "cancelledReason": "Cancelled: {{reason}}",
+    "forChildren": "For {{names}}",
+    "kinds": {
+      "exam": "Exam",
+      "ptm": "Parent-teacher meeting",
+      "sports": "Sports",
+      "trip": "Trip",
+      "function": "Function",
+      "holiday_note": "Holiday note",
+      "other": "Other"
+    }
   }
 }

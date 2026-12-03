@@ -1,8 +1,9 @@
-// Attendance API (contract: school-backend/docs/contracts/people-module.md): sections, register, and the save via the outbox.
+// Attendance API (contracts: people-module.md, attendance-complete.md): sections, register, and the save via the outbox.
 import { apiRequest } from '@/shared/api'
 import { outbox } from '@/shared/offline'
 
-export const STATUSES = ['present', 'absent', 'late', 'leave'] as const
+// Fixed list (BR-039); quick-mark order: the common ones first
+export const STATUSES = ['present', 'absent', 'late', 'half_day', 'leave', 'medical_leave', 'on_duty'] as const
 export type AttendanceStatus = (typeof STATUSES)[number]
 export type Mark = { studentId: string; status: AttendanceStatus }
 
@@ -19,12 +20,15 @@ export type RegisterStudent = {
   rollNumber: number
   admissionNumber: string
   status: AttendanceStatus | null // null = not marked yet
+  suggested?: AttendanceStatus | null // approved leave for this date pre-fills the mark
 }
 export type Register = {
   sectionId: string
   sectionName: string
   date: string
   submittedAt: string | null
+  locked?: boolean // past the edit window: changes only through an office correction
+  isHoliday?: boolean
   students: RegisterStudent[]
 }
 

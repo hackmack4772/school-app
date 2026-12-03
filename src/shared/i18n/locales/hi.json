@@ -28,7 +28,8 @@
     "rate-limited": "बहुत अधिक अनुरोध। कृपया थोड़ा रुककर फिर कोशिश करें।",
     "conflict": "किसी और ने इसे पहले बदल दिया। फिर से लोड करें और कोशिश करें।",
     "server": "स्कूल सर्वर में समस्या है। कृपया बाद में कोशिश करें।",
-    "unknown": "कुछ गलत हो गया। कृपया फिर कोशिश करें।"
+    "unknown": "कुछ गलत हो गया। कृपया फिर कोशिश करें।",
+    "attendance-locked": "यह रजिस्टर लॉक है। सुधार के लिए कार्यालय से कहें।"
   },
   "auth": {
     "tagline": "आपके स्कूल की उपस्थिति, शुल्क और संदेश, एक ही ऐप में",
@@ -60,7 +61,8 @@
     "switchChild": "बच्चा बदलें",
     "currentSchool": "स्कूल: {{name}}",
     "currentChild": "बच्चा: {{name}}",
-    "noAccess": "आपको इस स्क्रीन की पहुँच नहीं है।"
+    "noAccess": "आपको इस स्क्रीन की पहुँच नहीं है।",
+    "notifications": "सूचनाएँ"
   },
   "home": {
     "teacherTitle": "आज",
@@ -76,7 +78,21 @@
     "feesCard": "शुल्क",
     "feesBody": "आने वाले और बकाया शुल्क।",
     "childrenTitle": "आपके बच्चे",
-    "childSchool": "{{section}} · {{school}}"
+    "childSchool": "{{section}} · {{school}}",
+    "leaveCard": "छुट्टी",
+    "leaveBody": "छुट्टी माँगें और स्कूल का जवाब देखें।",
+    "timetableLink": "समय-सारणी"
+  },
+  "timetable": {
+    "title": "समय-सारणी",
+    "todayTitle": "आज की कक्षाएँ",
+    "now": "अभी",
+    "period": "पीरियड {{label}}",
+    "room": "कमरा {{name}}",
+    "dayOff": "आज कोई कक्षा नहीं",
+    "dayOffBody": "आज आपकी समय-सारणी में कोई पीरियड नहीं है।",
+    "empty": "अभी कोई समय-सारणी नहीं",
+    "emptyBody": "स्कूल ने इस कक्षा की समय-सारणी अभी प्रकाशित नहीं की है।"
   },
   "attendance": {
     "title": "उपस्थिति",
@@ -93,10 +109,16 @@
     "saved": "रजिस्टर सहेजा गया",
     "savedOffline": "फ़ोन पर सहेजा गया, ऑनलाइन होने पर भेजा जाएगा",
     "pending": "भेजने की प्रतीक्षा में",
-    "summary": "{{present}} उपस्थित · {{absent}} अनुपस्थित · {{late}} देर से · {{leave}} छुट्टी",
+    "summary": "{{present}} उपस्थित · {{absent}} अनुपस्थित · {{late}} देर से · {{halfDay}} आधा दिन · {{leave}} छुट्टी · {{medicalLeave}} चिकित्सा अवकाश · {{onDuty}} ड्यूटी पर",
     "submittedAt": "{{time}} को जमा किया गया",
     "studentCount_one": "{{count}} छात्र",
-    "studentCount_other": "{{count}} छात्र"
+    "studentCount_other": "{{count}} छात्र",
+    "half_day": "आधा दिन",
+    "medical_leave": "चिकित्सा अवकाश",
+    "on_duty": "ड्यूटी पर",
+    "suggested": "स्वीकृत: {{status}}",
+    "locked": "लॉक",
+    "lockedBody": "यह रजिस्टर लॉक है और यहाँ बदला नहीं जा सकता। सुधार के लिए कार्यालय से कहें।"
   },
   "offline": {
     "pendingCount_one": "{{count}} आइटम भेजने की प्रतीक्षा में",
@@ -116,5 +138,86 @@
     "themeSystem": "सिस्टम",
     "themeLight": "हल्का",
     "themeDark": "गहरा"
+  },
+  "notifications": {
+    "title": "सूचनाएँ",
+    "empty": "कोई सूचना नहीं",
+    "emptyBody": "अनुपस्थिति सूचनाएँ, छुट्टी के फ़ैसले और स्कूल की घोषणाएँ यहाँ दिखेंगी।",
+    "unread": "नई",
+    "emergency": "आपातकालीन",
+    "emergencyBanner": "स्कूल की आपातकालीन घोषणा",
+    "announcementTitle": "घोषणा"
+  },
+  "leave": {
+    "title": "छुट्टी",
+    "requestTitle": "छुट्टी माँगें",
+    "from": "से",
+    "to": "तक",
+    "reason": "कारण",
+    "datePlaceholder": "YYYY-MM-DD, जैसे 2026-12-08",
+    "reasonPlaceholder": "जैसे शहर से बाहर पारिवारिक शादी",
+    "submit": "अनुरोध भेजें",
+    "queued": "छुट्टी का अनुरोध सहेजा गया; ऑनलाइन होते ही भेजा जाएगा",
+    "listTitle": "अनुरोध",
+    "waiting": "भेजने की प्रतीक्षा में",
+    "none": "अभी कोई छुट्टी का अनुरोध नहीं।",
+    "noChild": "आपके खाते से कोई बच्चा जुड़ा नहीं है",
+    "range": "{{from}} से {{to}} तक",
+    "pending": "लंबित",
+    "approved": "स्वीकृत",
+    "rejected": "अस्वीकृत",
+    "invalidDate": "तारीख YYYY-MM-DD के रूप में लिखें",
+    "toBeforeFrom": "अंतिम तारीख शुरू की तारीख से पहले है",
+    "reasonRequired": "कारण लिखें"
+  },
+  "messages": {
+    "title": "शीर्षक",
+    "announcement": "घोषणा",
+    "new": "नई घोषणा",
+    "newTitle": "नई घोषणा",
+    "empty": "अभी कोई घोषणा नहीं",
+    "emptyBody": "अपने सेक्शन या समूह को भेजी गई घोषणाएँ यहाँ दिखेंगी।",
+    "waiting": "फ़ोन में सहेजा गया",
+    "readBy": "{{total}} में से {{read}} ने पढ़ा",
+    "status": {
+      "pending_approval": "स्वीकृति की प्रतीक्षा",
+      "sent": "भेजा गया",
+      "rejected": "अस्वीकृत",
+      "withdrawn": "वापस लिया गया"
+    },
+    "audience": "किसे भेजें",
+    "audiencePlaceholder": "अपना सेक्शन या समूह चुनें",
+    "audienceOption": "{{label}}, {{count}} प्राप्तकर्ता",
+    "body": "संदेश",
+    "bodyPlaceholder": "पूरी घोषणा लिखें",
+    "titlePlaceholder": "छोटा शीर्षक, जैसे शुक्रवार को पिकनिक",
+    "send": "भेजें",
+    "queued": "फ़ोन में सहेजा गया, ऑनलाइन होने पर भेजा जाएगा",
+    "noAudience": "भेजने के लिए कोई नहीं",
+    "noAudienceBody": "आप केवल उन सेक्शन या समूहों को घोषणा भेज सकते हैं जिन्हें आप पढ़ाते हैं।",
+    "audienceRequired": "चुनें कि किसे भेजना है",
+    "titleRequired": "शीर्षक लिखें",
+    "titleTooLong": "120 या कम अक्षर रखें",
+    "bodyRequired": "संदेश लिखें",
+    "bodyTooLong": "4000 या कम अक्षर रखें"
+  },
+  "calendar": {
+    "empty": "आगे कुछ नहीं है",
+    "emptyBody": "अगले 90 दिनों के कार्यक्रम और छुट्टियाँ यहाँ दिखती हैं।",
+    "allDay": "पूरा दिन",
+    "range": "{{from}} – {{to}}",
+    "holiday": "छुट्टी",
+    "cancelled": "रद्द",
+    "cancelledReason": "रद्द: {{reason}}",
+    "forChildren": "{{names}} के लिए",
+    "kinds": {
+      "exam": "परीक्षा",
+      "ptm": "अभिभावक-शिक्षक बैठक",
+      "sports": "खेल",
+      "trip": "यात्रा",
+      "function": "समारोह",
+      "holiday_note": "छुट्टी सूचना",
+      "other": "अन्य"
+    }
   }
 }

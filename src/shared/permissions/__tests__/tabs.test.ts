@@ -5,12 +5,13 @@ import { roleOf, tabsFor } from '../tabs'
 const names = (perms: string[]) => tabsFor(perms).map(t => t.name)
 
 describe('tab selection', () => {
-  it('gives a teacher Home, Attendance, Classes, Messages, More', () => {
-    expect(names([P.attendanceMark, P.attendanceRead, P.messagesRead])).toEqual([
+  it('gives a teacher Home, Attendance, Classes, Messages, Calendar, More', () => {
+    expect(names([P.attendanceMark, P.attendanceRead, P.sectionRead])).toEqual([
       'index',
       'attendance',
       'classes',
       'messages',
+      'calendar',
       'more',
     ])
   })

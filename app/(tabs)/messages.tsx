@@ -1,15 +1,19 @@
-import { useTranslation } from 'react-i18next'
-import { P, RequirePermission } from '@/shared/permissions'
-import { EmptyState, Screen } from '@/shared/ui'
+import { AnnouncementsScreen } from '@/features/messages/screens/AnnouncementsScreen'
+import { NotificationsScreen } from '@/features/notifications/screens/NotificationsScreen'
+import { P, RequirePermission, useCurrentContext } from '@/shared/permissions'
 
-// TODO: build src/features/messages/screens and render it here
+// Parents get their notifications here; teachers get the announcements they sent
 export default function MessagesRoute() {
-  const { t } = useTranslation()
+  const { role } = useCurrentContext()
+  if (role === 'parent')
+    return (
+      <RequirePermission permission={P.childRead}>
+        <NotificationsScreen />
+      </RequirePermission>
+    )
   return (
-    <RequirePermission permission={P.messagesRead}>
-      <Screen>
-        <EmptyState icon="tool" title={t('common:comingSoon')} body={t('common:comingSoonBody')} />
-      </Screen>
+    <RequirePermission permission={P.sectionRead}>
+      <AnnouncementsScreen />
     </RequirePermission>
   )
 }

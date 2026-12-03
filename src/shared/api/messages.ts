@@ -1,7 +1,14 @@
 // Maps any error to a translated, user-friendly message key in the 'errors' namespace.
 import { ApiError, NetworkError } from './errors'
 
-const KNOWN = ['permission-denied', 'not-found', 'validation-failed', 'unauthenticated', 'rate-limited']
+const KNOWN = [
+  'permission-denied',
+  'not-found',
+  'validation-failed',
+  'unauthenticated',
+  'rate-limited',
+  'attendance-locked',
+]
 
 export function errorMessageKey(error: unknown): string {
   if (error instanceof NetworkError) return 'errors:network'

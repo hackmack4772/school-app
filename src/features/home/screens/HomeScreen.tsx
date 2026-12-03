@@ -1,25 +1,27 @@
 // Home tab: a placeholder dashboard per role; cards sit in two columns on tablets.
+import type { ReactNode } from 'react'
 import { View } from 'react-native'
 import { router } from 'expo-router'
 import { useTranslation } from 'react-i18next'
 import { useCurrentContext, usePermission, P } from '@/shared/permissions'
 import { NeedsAttentionList, OfflineBanner } from '@/shared/offline'
 import { makeStyles } from '@/shared/theme'
-import { AppText, Card, ListItem, Screen, useBreakpoint } from '@/shared/ui'
+import { AppText, Button, Card, ListItem, Screen, useBreakpoint } from '@/shared/ui'
 
-export function HomeScreen() {
+// `today` is the teacher's timetable card, passed in by the route (features do not import each other)
+export function HomeScreen({ today }: { today?: ReactNode }) {
   const { role } = useCurrentContext()
   return (
     <Screen>
       <OfflineBanner />
       <NeedsAttentionList />
-      {role === 'teacher' ? <TeacherHome /> : <ParentHome />}
+      {role === 'teacher' ? <TeacherHome today={today} /> : <ParentHome />}
     </Screen>
   )
 }
 
-// TODO: today's classes, registers not yet marked, unread messages
-function TeacherHome() {
+// TODO: registers not yet marked, unread messages
+function TeacherHome({ today }: { today?: ReactNode }) {
   const { t } = useTranslation('home')
   const canMark = usePermission(P.attendanceMark)
   return (
@@ -28,6 +30,7 @@ function TeacherHome() {
         {t('teacherTitle')}
       </AppText>
       <AppText color="textMuted">{t('teacherBody')}</AppText>
+      {today}
       <Grid>
         {canMark && (
           <Card onPress={() => router.navigate('/attendance')} accessibilityLabel={t('registersCard')}>
@@ -67,6 +70,14 @@ function ParentHome() {
               subtitle={t('childSchool', { section: c.sectionName, school: c.schoolName })}
               selected={c.studentId === child?.studentId}
               onPress={children.length > 1 ? () => selectChild(c.studentId) : undefined}
+              trailing={
+                <Button
+                  kind="secondary"
+                  testID={`home-child-timetable-${c.studentId}`}
+                  label={t('timetableLink')}
+                  onPress={() => router.navigate(`/timetable/${encodeURIComponent(c.studentId)}`)}
+                />
+              }
             />
           ))}
         </Card>
@@ -80,6 +91,12 @@ function ParentHome() {
           <AppText variant="subtitle">{t('feesCard')}</AppText>
           <AppText color="textMuted">{t('feesBody')}</AppText>
         </Card>
+        {child && (
+          <Card testID="leave-card" onPress={() => router.navigate('/leave')} accessibilityLabel={t('leaveCard')}>
+            <AppText variant="subtitle">{t('leaveCard')}</AppText>
+            <AppText color="textMuted">{t('leaveBody')}</AppText>
+          </Card>
+        )}
       </Grid>
     </>
   )

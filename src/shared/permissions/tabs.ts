@@ -17,13 +17,17 @@ export const TABS: Record<Role, TabDef[]> = {
     { name: 'index', titleKey: 'layout:home', icon: 'home', permission: null },
     { name: 'attendance', titleKey: 'layout:attendance', icon: 'check-square', permission: P.attendanceMark },
     { name: 'classes', titleKey: 'layout:classes', icon: 'book-open', permission: P.attendanceRead },
-    { name: 'messages', titleKey: 'layout:messages', icon: 'message-circle', permission: P.messagesRead },
+    // Announcements the teacher sent; the list endpoint needs acad.section.read
+    { name: 'messages', titleKey: 'layout:messages', icon: 'message-circle', permission: P.sectionRead },
+    // School calendar, read only; staff read it with acad.section.read
+    { name: 'calendar', titleKey: 'layout:calendar', icon: 'calendar', permission: P.sectionRead },
     { name: 'more', titleKey: 'layout:more', icon: 'menu', permission: null },
   ],
   parent: [
     { name: 'index', titleKey: 'layout:home', icon: 'home', permission: null },
     { name: 'fees', titleKey: 'layout:fees', icon: 'credit-card', permission: P.feesRead },
-    { name: 'messages', titleKey: 'layout:messages', icon: 'message-circle', permission: P.messagesRead },
+    // Guardians see their notifications in the messages slot until parent messaging exists
+    { name: 'messages', titleKey: 'layout:notifications', icon: 'bell', permission: P.childRead },
     { name: 'calendar', titleKey: 'layout:calendar', icon: 'calendar', permission: P.calendarRead },
     { name: 'more', titleKey: 'layout:more', icon: 'menu', permission: null },
   ],

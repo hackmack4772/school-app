@@ -1,15 +1,12 @@
-import { useTranslation } from 'react-i18next'
-import { P, RequirePermission } from '@/shared/permissions'
-import { EmptyState, Screen } from '@/shared/ui'
+import { CalendarScreen } from '@/features/calendar/screens/CalendarScreen'
+import { P, RequirePermission, useCurrentContext } from '@/shared/permissions'
 
-// TODO: build src/features/calendar/screens and render it here
+// Parents read their children's calendar; teachers read their school's (acad.section.read, read only)
 export default function CalendarRoute() {
-  const { t } = useTranslation()
+  const { role } = useCurrentContext()
   return (
-    <RequirePermission permission={P.calendarRead}>
-      <Screen>
-        <EmptyState icon="tool" title={t('common:comingSoon')} body={t('common:comingSoonBody')} />
-      </Screen>
+    <RequirePermission permission={role === 'teacher' ? P.sectionRead : P.calendarRead}>
+      <CalendarScreen />
     </RequirePermission>
   )
 }

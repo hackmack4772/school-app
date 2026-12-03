@@ -22,12 +22,18 @@ export function AttendanceRegisterScreen({ sectionId }: { sectionId: string }) {
   const pendingMarks = usePendingMarks(sectionId, date)
   const register = useRegister(query.data?.students ?? NO_STUDENTS, pendingMarks)
   const { save, saving, saved } = useSaveAttendance(schoolId, sectionId, date, !!pendingMarks)
+  const locked = !!query.data?.locked
 
   const renderItem = useCallback(
     ({ item }: { item: RegisterStudent }) => (
-      <MarkRow student={item} status={register.statusOf(item.studentId)} onChange={register.setStatus} />
+      <MarkRow
+        student={item}
+        status={register.statusOf(item.studentId)}
+        locked={locked}
+        onChange={register.setStatus}
+      />
     ),
-    [register],
+    [register, locked],
   )
 
   if (query.isPending) return <LoadingSkeleton lines={6} />
@@ -39,12 +45,15 @@ export function AttendanceRegisterScreen({ sectionId }: { sectionId: string }) {
       scroll={false}
       padded={false}
       footer={
-        <Button
-          testID="save-register"
-          label={t('common:save')}
-          busy={saving}
-          onPress={() => void save(register.list, `${t('attendance:title')} · ${query.data.sectionName} · ${date}`)}
-        />
+        // A locked register has no save: corrections go through the office
+        locked ? undefined : (
+          <Button
+            testID="save-register"
+            label={t('common:save')}
+            busy={saving}
+            onPress={() => void save(register.list, `${t('attendance:title')} · ${query.data.sectionName} · ${date}`)}
+          />
+        )
       }
     >
       <FlatList
@@ -63,6 +72,7 @@ export function AttendanceRegisterScreen({ sectionId }: { sectionId: string }) {
             marks={register.list}
             pending={!!pendingMarks}
             saved={saved}
+            locked={locked}
             onAllPresent={register.allPresent}
           />
         }

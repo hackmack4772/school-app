@@ -144,7 +144,7 @@ stay untouched and a banner counts them.
 
 **Roles and tabs.** `/me` returns organisations, schools and permission keys; organisation-wide keys are merged
 into each school. A context with `attendance.section.mark` is a teacher (Home, Attendance, Classes, Messages,
-More); `people.child.read` or `fees.payment.pay_online` is a parent (Home, Fees, Messages, Calendar, More).
+Calendar, More); `people.child.read` or `fees.payment.pay_online` is a parent (Home, Fees, Messages, Calendar, More).
 Neither shows "Not available for your role". Parents switch child in the app bar; teachers switch school when
 they have more than one. `/me` is cached on the phone so the app opens offline.
 

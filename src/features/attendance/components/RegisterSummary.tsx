@@ -1,4 +1,4 @@
-// Register header: date, submitted time, counts, pending badge and the "saved on phone" notice.
+// Register header: date, submitted time, counts, pending badge, locked notice and the "saved on phone" notice.
 import { View } from 'react-native'
 import { useTranslation } from 'react-i18next'
 import { formatDate, formatNumber } from '@/shared/i18n'
@@ -13,10 +13,11 @@ type Props = {
   marks: Mark[]
   pending: boolean
   saved: boolean
+  locked?: boolean
   onAllPresent: () => void
 }
 
-export function RegisterSummary({ date, submittedAt, marks, pending, saved, onAllPresent }: Props) {
+export function RegisterSummary({ date, submittedAt, marks, pending, saved, locked, onAllPresent }: Props) {
   const { t } = useTranslation('attendance')
   const s = useStyles()
   const count = (st: Mark['status']) => formatNumber(marks.filter(m => m.status === st).length)
@@ -26,11 +27,17 @@ export function RegisterSummary({ date, submittedAt, marks, pending, saved, onAl
       <View style={s.row}>
         <AppText variant="subtitle">{formatDate(date, { dateStyle: 'full' })}</AppText>
         {pending && <StatusChip tone="warning" label={t('pending')} testID="register-pending" />}
+        {locked && <StatusChip tone="neutral" label={t('locked')} testID="register-locked" />}
       </View>
       {submittedAt && (
         <AppText color="textMuted" testID="submitted-at">
           {t('submittedAt', { time: formatDate(submittedAt, { dateStyle: 'medium', timeStyle: 'short' }) })}
         </AppText>
+      )}
+      {locked && (
+        <Banner tone="info" testID="locked-notice">
+          {t('lockedBody')}
+        </Banner>
       )}
       {saved && pending && (
         <Banner tone="info" testID="saved-offline">
@@ -42,10 +49,13 @@ export function RegisterSummary({ date, submittedAt, marks, pending, saved, onAl
           present: count('present'),
           absent: count('absent'),
           late: count('late'),
+          halfDay: count('half_day'),
           leave: count('leave'),
+          medicalLeave: count('medical_leave'),
+          onDuty: count('on_duty'),
         })}
       </AppText>
-      <Button kind="secondary" label={t('allPresent')} onPress={onAllPresent} />
+      {!locked && <Button kind="secondary" label={t('allPresent')} onPress={onAllPresent} />}
     </View>
   )
 }
