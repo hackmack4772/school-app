@@ -144,6 +144,21 @@ describe('NotificationsScreen', () => {
     expect(router.navigate).not.toHaveBeenCalled()
   })
 
+  it('opens the child’s Results from an exam results notice', async () => {
+    const results = note({
+      id: 'n5',
+      kind: 'exam_results',
+      title: 'Half-Yearly results for Aarav are out',
+      body: '',
+      data: { studentId: 'student-1', schoolId: 'school-1', examId: 'e1', version: 1 },
+    })
+    globalThis.fetch = server([results])
+    await renderScreen()
+    await fireEvent.press(await screen.findByTestId('notification-n5'))
+    expect(screen.getByTestId('notification-n5-icon').props.children).toBe('award')
+    expect(router.push).toHaveBeenCalledWith({ pathname: '/results/[studentId]', params: { studentId: 'student-1' } })
+  })
+
   it('highlights an emergency announcement', async () => {
     globalThis.fetch = server([emergency])
     await renderScreen()

@@ -24,6 +24,7 @@ export function HomeScreen({ today }: { today?: ReactNode }) {
 function TeacherHome({ today }: { today?: ReactNode }) {
   const { t } = useTranslation('home')
   const canMark = usePermission(P.attendanceMark)
+  const canEnterMarks = usePermission(P.marksEnter)
   return (
     <>
       <AppText variant="title" accessibilityRole="header">
@@ -36,6 +37,12 @@ function TeacherHome({ today }: { today?: ReactNode }) {
           <Card onPress={() => router.navigate('/attendance')} accessibilityLabel={t('registersCard')}>
             <AppText variant="subtitle">{t('registersCard')}</AppText>
             <AppText color="textMuted">{t('registersBody')}</AppText>
+          </Card>
+        )}
+        {canEnterMarks && (
+          <Card testID="marks-card" onPress={() => router.navigate('/marks')} accessibilityLabel={t('marksCard')}>
+            <AppText variant="subtitle">{t('marksCard')}</AppText>
+            <AppText color="textMuted">{t('marksBody')}</AppText>
           </Card>
         )}
         <Card>
@@ -51,6 +58,7 @@ function TeacherHome({ today }: { today?: ReactNode }) {
 function ParentHome() {
   const { t } = useTranslation('home')
   const { child, children, selectChild } = useCurrentContext()
+  const s = useStyles()
   return (
     <>
       <AppText variant="title" accessibilityRole="header">
@@ -71,12 +79,20 @@ function ParentHome() {
               selected={c.studentId === child?.studentId}
               onPress={children.length > 1 ? () => selectChild(c.studentId) : undefined}
               trailing={
-                <Button
-                  kind="secondary"
-                  testID={`home-child-timetable-${c.studentId}`}
-                  label={t('timetableLink')}
-                  onPress={() => router.navigate(`/timetable/${encodeURIComponent(c.studentId)}`)}
-                />
+                <View style={s.links}>
+                  <Button
+                    kind="secondary"
+                    testID={`home-child-timetable-${c.studentId}`}
+                    label={t('timetableLink')}
+                    onPress={() => router.navigate(`/timetable/${encodeURIComponent(c.studentId)}`)}
+                  />
+                  <Button
+                    kind="secondary"
+                    testID={`home-child-results-${c.studentId}`}
+                    label={t('resultsLink')}
+                    onPress={() => router.navigate(`/results/${encodeURIComponent(c.studentId)}`)}
+                  />
+                </View>
               }
             />
           ))}
@@ -111,4 +127,5 @@ function Grid({ children }: { children: React.ReactNode }) {
 const useStyles = makeStyles(t => ({
   stack: { gap: t.spacing.md },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: t.spacing.md },
+  links: { gap: t.spacing.sm },
 }))

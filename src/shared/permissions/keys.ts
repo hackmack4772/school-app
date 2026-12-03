@@ -7,6 +7,7 @@ export const P = {
   messagesRead: 'comm.message.read',
   calendarRead: 'calendar.event.read',
   childRead: 'people.child.read',
+  marksEnter: 'assessment.marks.enter',
   sectionRead: 'acad.section.read', // staff list of announcements (teachers have it, not comm.message.read)
 } as const
 

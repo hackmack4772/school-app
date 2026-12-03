@@ -81,7 +81,10 @@
     "childSchool": "{{section}} · {{school}}",
     "leaveCard": "Leave",
     "leaveBody": "Ask for leave and see the school’s answer.",
-    "timetableLink": "Timetable"
+    "timetableLink": "Timetable",
+    "marksCard": "My marks",
+    "marksBody": "Enter exam marks for your classes.",
+    "resultsLink": "Results"
   },
   "timetable": {
     "title": "Timetable",
@@ -93,6 +96,59 @@
     "dayOffBody": "Your timetable has no periods today.",
     "empty": "No timetable yet",
     "emptyBody": "The school has not published a timetable for this class."
+  },
+  "exams": {
+    "myMarks": "My marks",
+    "sheetTitle": "Mark sheet",
+    "resultsTitle": "Results",
+    "noSheets": "No mark sheets",
+    "noSheetsBody": "Sheets appear here when an exam opens for marks.",
+    "progress": "{{entered}} of {{total}} entered",
+    "until": "until {{date}}",
+    "window": "Marks can be entered {{from}} – {{to}}",
+    "maxPass": "Out of {{max}} · pass {{pass}}",
+    "status": {
+      "open": "Open",
+      "submitted": "Submitted",
+      "verified": "Verified"
+    },
+    "absence": {
+      "AB": "Absent",
+      "ML": "Medical leave",
+      "EX": "Exempt"
+    },
+    "marksFor": "Marks for {{name}}, out of {{max}}",
+    "marksPlaceholder": "0–{{max}}",
+    "absenceFor": "Absence for {{name}}",
+    "outOfRange": "Enter a number from 0 to {{max}}",
+    "halfSteps": "Use whole or half marks (e.g. 42.5)",
+    "missing": "Enter marks or an absence",
+    "submit": "Submit",
+    "saved": "Marks saved",
+    "submitted": "Marks submitted for checking",
+    "pending": "Saved on phone, will send when online",
+    "notSent": "Your marks are still on the phone. Connect to the internet, then submit.",
+    "windowClosed": "The marks window for this exam is closed. Ask the exam coordinator to reopen it.",
+    "incomplete": "Some students have no marks. Enter marks or an absence for everyone, then submit.",
+    "locked": "This sheet can no longer be changed.",
+    "cannotEdit": "You can view this sheet but not enter marks.",
+    "readOnly": {
+      "submitted": "Submitted: waiting to be checked. Marks cannot be changed now.",
+      "verified": "Verified and locked."
+    },
+    "noResults": "No results yet",
+    "noResultsBody": "Results show here once the school publishes them.",
+    "publishedOn": "Published {{date}}",
+    "outOfDate": "Marks were corrected after publishing. Updated results will follow.",
+    "grade": "Grade {{grade}}",
+    "passed": "Passed",
+    "notPassed": "Not passed",
+    "outOf": "{{marks}} / {{max}}",
+    "submittedBy": "Submitted by {{name}}",
+    "verifiedBy": "Verified by {{name}}",
+    "sentBack": "Sent back: {{reason}}",
+    "invalidMarks": "Some marks are not valid. Check the highlighted students.",
+    "checkRow": "Check this mark"
   },
   "attendance": {
     "title": "Attendance",

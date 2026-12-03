@@ -4,7 +4,7 @@ import { apiRequest } from '@/shared/api'
 // GET /me/notifications?unread=
 export type AppNotification = {
   id: string
-  kind: string // 'absence', 'leave_decision' or 'announcement'; other kinds are listed as is
+  kind: string // 'absence', 'leave_decision', 'announcement' or 'exam_results' ({ studentId, schoolId, examId, version }); other kinds are listed as is
 
   title: string
   body: string
@@ -12,6 +12,8 @@ export type AppNotification = {
     studentId?: string
     schoolId?: string
     date?: string
+    examId?: string // kind 'exam_results', with version
+    version?: number
     announcementId?: string // kind 'announcement': { announcementId, schoolId, emergency, for }
     emergency?: boolean
     for?: string | null // "For Aarav (9-B) and Diya (6-A)" for guardians, null for staff

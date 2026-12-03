@@ -1,5 +1,5 @@
-// Parent notifications: absence alerts, leave decisions and announcements; tap marks read, an absence opens that child
-// on Home and an announcement opens its full text.
+// Parent notifications: absence alerts, leave decisions, exam results and announcements; tap marks read, an absence opens that child
+// on Home, exam results open the child's Results and an announcement opens its full text.
 import { useCallback, type ComponentProps } from 'react'
 import { FlatList, View } from 'react-native'
 import { router } from 'expo-router'
@@ -17,6 +17,7 @@ const ICONS: Record<string, ComponentProps<typeof Feather>['name']> = {
   absence: 'user-x',
   leave_decision: 'calendar',
   announcement: 'volume-2',
+  exam_results: 'award',
 }
 const iconOf = (n: AppNotification) => (n.data?.emergency ? 'alert-triangle' : (ICONS[n.kind] ?? 'bell'))
 
@@ -43,6 +44,9 @@ export function NotificationsScreen() {
         selectChild(studentId)
         router.navigate('/')
       }
+      // Exam results open that child's Results screen
+      if (n.kind === 'exam_results' && studentId && children.some(c => c.studentId === studentId))
+        router.push({ pathname: '/results/[studentId]', params: { studentId } })
       const announcementId = n.data?.announcementId
       if (n.kind === 'announcement' && announcementId)
         router.push({ pathname: '/announcement/[id]', params: { id: announcementId } })
