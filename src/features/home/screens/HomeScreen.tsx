@@ -92,6 +92,12 @@ function ParentHome() {
                     label={t('resultsLink')}
                     onPress={() => router.navigate(`/results/${encodeURIComponent(c.studentId)}`)}
                   />
+                  <Button
+                    kind="secondary"
+                    testID={`home-child-report-card-${c.studentId}`}
+                    label={t('reportCardLink')}
+                    onPress={() => router.navigate(`/report-card/${encodeURIComponent(c.studentId)}`)}
+                  />
                 </View>
               }
             />

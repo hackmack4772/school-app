@@ -84,7 +84,8 @@
     "timetableLink": "Timetable",
     "marksCard": "My marks",
     "marksBody": "Enter exam marks for your classes.",
-    "resultsLink": "Results"
+    "resultsLink": "Results",
+    "reportCardLink": "Report card"
   },
   "timetable": {
     "title": "Timetable",
@@ -149,6 +150,36 @@
     "sentBack": "Sent back: {{reason}}",
     "invalidMarks": "Some marks are not valid. Check the highlighted students.",
     "checkRow": "Check this mark"
+  },
+  "reportCards": {
+    "title": "Report card",
+    "empty": "No report card yet",
+    "emptyBody": "The report card shows here once the school publishes it.",
+    "publishedOn": "Published {{date}}",
+    "outOfDate": "Marks were corrected after this card was issued. A new card will follow.",
+    "superseded": "A newer version of this card has been issued.",
+    "year": "Academic year {{year}}",
+    "section": "Class {{section}}",
+    "rollNo": "Roll no. {{rollNo}}",
+    "admissionNo": "Admission no. {{admissionNo}}",
+    "subject": "Subject",
+    "marks": "Marks",
+    "grade": "Grade",
+    "outOf": "{{marks}} / {{max}}",
+    "total": "Total",
+    "gradeOf": "Grade {{grade}}",
+    "attendance": "Attendance",
+    "attendanceDays": "Present {{present}} of {{working}} days",
+    "coScholastic": "Co-scholastic areas",
+    "remark": "Class teacher’s remark",
+    "promotion": "Promotion",
+    "decision": {
+      "promoted": "Promoted",
+      "detained": "Not promoted",
+      "promoted-with-condition": "Promoted with a condition",
+      "not-decided": "Not decided yet"
+    },
+    "issuedOn": "Issued {{date}} · version {{version}}"
   },
   "attendance": {
     "title": "Attendance",

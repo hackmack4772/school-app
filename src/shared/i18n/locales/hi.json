@@ -84,7 +84,8 @@
     "timetableLink": "समय-सारणी",
     "marksCard": "मेरे अंक",
     "marksBody": "अपनी कक्षाओं के परीक्षा अंक दर्ज करें।",
-    "resultsLink": "परिणाम"
+    "resultsLink": "परिणाम",
+    "reportCardLink": "रिपोर्ट कार्ड"
   },
   "timetable": {
     "title": "समय-सारणी",
@@ -149,6 +150,36 @@
     "sentBack": "वापस भेजा गया: {{reason}}",
     "invalidMarks": "कुछ अंक सही नहीं हैं। चिह्नित छात्रों को जाँचें।",
     "checkRow": "यह अंक जाँचें"
+  },
+  "reportCards": {
+    "title": "रिपोर्ट कार्ड",
+    "empty": "अभी कोई रिपोर्ट कार्ड नहीं",
+    "emptyBody": "स्कूल द्वारा प्रकाशित होने पर रिपोर्ट कार्ड यहाँ दिखेगा।",
+    "publishedOn": "{{date}} को प्रकाशित",
+    "outOfDate": "यह कार्ड जारी होने के बाद अंक सुधारे गए। नया कार्ड जल्द आएगा।",
+    "superseded": "इस कार्ड का नया संस्करण जारी हो चुका है।",
+    "year": "शैक्षणिक वर्ष {{year}}",
+    "section": "कक्षा {{section}}",
+    "rollNo": "रोल नं. {{rollNo}}",
+    "admissionNo": "प्रवेश सं. {{admissionNo}}",
+    "subject": "विषय",
+    "marks": "अंक",
+    "grade": "ग्रेड",
+    "outOf": "{{marks}} / {{max}}",
+    "total": "कुल",
+    "gradeOf": "ग्रेड {{grade}}",
+    "attendance": "उपस्थिति",
+    "attendanceDays": "{{working}} में से {{present}} दिन उपस्थित",
+    "coScholastic": "सह-शैक्षिक क्षेत्र",
+    "remark": "कक्षा अध्यापक की टिप्पणी",
+    "promotion": "कक्षोन्नति",
+    "decision": {
+      "promoted": "उत्तीर्ण, अगली कक्षा में",
+      "detained": "अगली कक्षा में नहीं",
+      "promoted-with-condition": "शर्त के साथ अगली कक्षा में",
+      "not-decided": "अभी निर्णय नहीं हुआ"
+    },
+    "issuedOn": "{{date}} को जारी · संस्करण {{version}}"
   },
   "attendance": {
     "title": "उपस्थिति",

@@ -159,6 +159,24 @@ describe('NotificationsScreen', () => {
     expect(router.push).toHaveBeenCalledWith({ pathname: '/results/[studentId]', params: { studentId: 'student-1' } })
   })
 
+  it('opens the child’s report card from a report card notice', async () => {
+    const card = note({
+      id: 'n6',
+      kind: 'report_card',
+      title: 'Aarav’s report card is ready',
+      body: '',
+      data: { studentId: 'student-1', schoolId: 'school-1', cardId: 'card-1' },
+    })
+    globalThis.fetch = server([card])
+    await renderScreen()
+    await fireEvent.press(await screen.findByTestId('notification-n6'))
+    expect(screen.getByTestId('notification-n6-icon').props.children).toBe('file-text')
+    expect(router.push).toHaveBeenCalledWith({
+      pathname: '/report-card/[studentId]',
+      params: { studentId: 'student-1', cardId: 'card-1' },
+    })
+  })
+
   it('highlights an emergency announcement', async () => {
     globalThis.fetch = server([emergency])
     await renderScreen()

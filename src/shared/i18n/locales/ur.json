@@ -84,7 +84,8 @@
     "timetableLink": "ٹائم ٹیبل",
     "marksCard": "میرے نمبر",
     "marksBody": "اپنی جماعتوں کے امتحانی نمبر درج کریں۔",
-    "resultsLink": "نتائج"
+    "resultsLink": "نتائج",
+    "reportCardLink": "رپورٹ کارڈ"
   },
   "timetable": {
     "title": "ٹائم ٹیبل",
@@ -149,6 +150,36 @@
     "sentBack": "واپس بھیجا گیا: {{reason}}",
     "invalidMarks": "کچھ نمبر درست نہیں ہیں۔ نشان زدہ طلبہ کو دیکھیں۔",
     "checkRow": "یہ نمبر دیکھیں"
+  },
+  "reportCards": {
+    "title": "رپورٹ کارڈ",
+    "empty": "ابھی کوئی رپورٹ کارڈ نہیں",
+    "emptyBody": "اسکول کے شائع کرنے پر رپورٹ کارڈ یہاں دکھائی دے گا۔",
+    "publishedOn": "{{date}} کو شائع ہوا",
+    "outOfDate": "یہ کارڈ جاری ہونے کے بعد نمبر درست کیے گئے۔ نیا کارڈ جلد آئے گا۔",
+    "superseded": "اس کارڈ کا نیا ورژن جاری ہو چکا ہے۔",
+    "year": "تعلیمی سال {{year}}",
+    "section": "جماعت {{section}}",
+    "rollNo": "رول نمبر {{rollNo}}",
+    "admissionNo": "داخلہ نمبر {{admissionNo}}",
+    "subject": "مضمون",
+    "marks": "نمبر",
+    "grade": "گریڈ",
+    "outOf": "{{marks}} / {{max}}",
+    "total": "کل",
+    "gradeOf": "گریڈ {{grade}}",
+    "attendance": "حاضری",
+    "attendanceDays": "{{working}} میں سے {{present}} دن حاضر",
+    "coScholastic": "ہم نصابی شعبے",
+    "remark": "کلاس ٹیچر کا تبصرہ",
+    "promotion": "اگلی جماعت میں ترقی",
+    "decision": {
+      "promoted": "اگلی جماعت میں ترقی",
+      "detained": "اگلی جماعت میں ترقی نہیں",
+      "promoted-with-condition": "شرط کے ساتھ ترقی",
+      "not-decided": "ابھی فیصلہ نہیں ہوا"
+    },
+    "issuedOn": "{{date}} کو جاری · ورژن {{version}}"
   },
   "attendance": {
     "title": "حاضری",
