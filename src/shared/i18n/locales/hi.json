@@ -233,7 +233,10 @@
     "unread": "नई",
     "emergency": "आपातकालीन",
     "emergencyBanner": "स्कूल की आपातकालीन घोषणा",
-    "announcementTitle": "घोषणा"
+    "announcementTitle": "घोषणा",
+    "calendarNew": "नया कार्यक्रम",
+    "calendarChanged": "बदला गया",
+    "calendarCancelled": "रद्द"
   },
   "leave": {
     "title": "छुट्टी",

@@ -233,7 +233,10 @@
     "unread": "New",
     "emergency": "Emergency",
     "emergencyBanner": "Emergency announcement from the school",
-    "announcementTitle": "Announcement"
+    "announcementTitle": "Announcement",
+    "calendarNew": "New event",
+    "calendarChanged": "Changed",
+    "calendarCancelled": "Cancelled"
   },
   "leave": {
     "title": "Leave",

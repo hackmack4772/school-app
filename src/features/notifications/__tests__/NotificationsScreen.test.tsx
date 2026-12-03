@@ -177,6 +177,31 @@ describe('NotificationsScreen', () => {
     })
   })
 
+  it('shows calendar notices per change and opens the Calendar for a child of that school', async () => {
+    const event = (id: string, change: 'new' | 'changed' | 'cancelled') =>
+      note({
+        id,
+        kind: 'calendar_event',
+        title: 'PTM',
+        body: 'PTM (9-B) on 5 Dec at 10:00',
+        data: { schoolId: 'school-1', eventId: 'ev-1', startsOn: '2026-12-05', change },
+      })
+    globalThis.fetch = server([event('c1', 'new'), event('c2', 'changed'), event('c3', 'cancelled')])
+    await renderScreen()
+    await screen.findByTestId('notification-c1')
+    expect(['c1', 'c2', 'c3'].map(id => screen.getByTestId(`notification-${id}-icon`).props.children)).toEqual([
+      'calendar',
+      'clock',
+      'x-circle',
+    ])
+    expect(screen.getByText('New event')).toBeTruthy()
+    expect(screen.getByText('Changed')).toBeTruthy()
+    expect(screen.getByText('Cancelled')).toBeTruthy()
+    await fireEvent.press(screen.getByTestId('notification-c2'))
+    expect(mockSelectChild).toHaveBeenCalledWith('student-1')
+    expect(router.navigate).toHaveBeenCalledWith('/calendar')
+  })
+
   it('highlights an emergency announcement', async () => {
     globalThis.fetch = server([emergency])
     await renderScreen()

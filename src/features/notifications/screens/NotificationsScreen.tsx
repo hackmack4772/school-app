@@ -1,5 +1,6 @@
-// Parent notifications: absence alerts, leave decisions, exam results and announcements; tap marks read, an absence opens that child
-// on Home, exam results open the child's Results, a report card opens that card and an announcement opens its full text.
+// Parent notifications: absence alerts, leave decisions, exam results, calendar events and announcements; tap marks read, an
+// absence opens that child on Home, exam results the child's Results, a report card that card, a calendar event the
+// Calendar tab (for a child of that school) and an announcement its full text.
 import { useCallback, type ComponentProps } from 'react'
 import { FlatList, View } from 'react-native'
 import { router } from 'expo-router'
@@ -20,7 +21,16 @@ const ICONS: Record<string, ComponentProps<typeof Feather>['name']> = {
   exam_results: 'award',
   report_card: 'file-text',
 }
-const iconOf = (n: AppNotification) => (n.data?.emergency ? 'alert-triangle' : (ICONS[n.kind] ?? 'bell'))
+// Calendar notices: icon and chip per change
+const CALENDAR = {
+  new: { icon: 'calendar', tone: 'info', label: 'calendarNew' },
+  changed: { icon: 'clock', tone: 'warning', label: 'calendarChanged' },
+  cancelled: { icon: 'x-circle', tone: 'danger', label: 'calendarCancelled' },
+} as const
+const calendarOf = (n: AppNotification) =>
+  n.kind === 'calendar_event' && n.data?.change ? CALENDAR[n.data.change] : undefined
+const iconOf = (n: AppNotification) =>
+  n.data?.emergency ? 'alert-triangle' : (calendarOf(n)?.icon ?? ICONS[n.kind] ?? 'bell')
 
 // Announcements carry their full text in body: show who it is for and the start of it
 const PREVIEW = 120
@@ -54,6 +64,12 @@ export function NotificationsScreen() {
           pathname: '/report-card/[studentId]',
           params: n.data?.cardId ? { studentId, cardId: n.data.cardId } : { studentId },
         })
+      // A calendar notice opens the Calendar tab with a child of that school selected
+      if (n.kind === 'calendar_event') {
+        const child = children.find(c => c.schoolId === n.data?.schoolId)
+        if (child) selectChild(child.studentId)
+        router.navigate('/calendar')
+      }
       const announcementId = n.data?.announcementId
       if (n.kind === 'announcement' && announcementId)
         router.push({ pathname: '/announcement/[id]', params: { id: announcementId } })
@@ -75,22 +91,28 @@ export function NotificationsScreen() {
         refreshing={query.isRefetching}
         onRefresh={() => void query.refetch()}
         ListEmptyComponent={<EmptyState icon="bell" title={t('empty')} body={t('emptyBody')} />}
-        renderItem={({ item }) => (
-          <ListItem
-            testID={`notification-${item.id}`}
-            icon={iconOf(item)}
-            iconColor={item.data?.emergency ? 'danger' : 'textMuted'}
-            title={item.title}
-            subtitle={subtitleOf(item)}
-            trailing={
-              <View style={s.chips}>
-                {item.data?.emergency ? <StatusChip tone="danger" label={t('emergency')} /> : null}
-                {item.readAt ? null : <StatusChip tone="info" label={t('unread')} />}
-              </View>
-            }
-            onPress={() => open(item)}
-          />
-        )}
+        renderItem={({ item }) => {
+          const cal = calendarOf(item)
+          return (
+            <ListItem
+              testID={`notification-${item.id}`}
+              icon={iconOf(item)}
+              iconColor={item.data?.emergency ? 'danger' : 'textMuted'}
+              title={item.title}
+              subtitle={subtitleOf(item)}
+              trailing={
+                <View style={s.chips}>
+                  {item.data?.emergency ? <StatusChip tone="danger" label={t('emergency')} /> : null}
+                  {cal ? (
+                    <StatusChip tone={cal.tone} label={t(cal.label)} testID={`notification-${item.id}-change`} />
+                  ) : null}
+                  {item.readAt ? null : <StatusChip tone="info" label={t('unread')} />}
+                </View>
+              }
+              onPress={() => open(item)}
+            />
+          )
+        }}
       />
     </Screen>
   )

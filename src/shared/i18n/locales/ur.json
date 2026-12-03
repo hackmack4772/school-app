@@ -233,7 +233,10 @@
     "unread": "نئی",
     "emergency": "ہنگامی",
     "emergencyBanner": "اسکول کا ہنگامی اعلان",
-    "announcementTitle": "اعلان"
+    "announcementTitle": "اعلان",
+    "calendarNew": "نیا پروگرام",
+    "calendarChanged": "تبدیل شدہ",
+    "calendarCancelled": "منسوخ"
   },
   "leave": {
     "title": "چھٹی",
