@@ -10,7 +10,7 @@ import { RestoringScreen } from '@/features/auth/screens/RestoringScreen'
 import { createQueryClient } from '@/shared/api'
 import { AuthProvider, useAuth } from '@/shared/auth'
 import { restoreLanguage } from '@/shared/i18n' // also initialises i18next
-import { AppBar } from '@/shared/layout'
+import { AccountLanguage, AppBar } from '@/shared/layout'
 import { useOutboxSync } from '@/shared/offline'
 import { PermissionsProvider } from '@/shared/permissions'
 import { ThemeProvider, useTheme } from '@/shared/theme'
@@ -30,6 +30,7 @@ export default function RootLayout() {
             <BrandedTheme>
               <RootStack />
               <ToastHost />
+              <AccountLanguage />
             </BrandedTheme>
           </PermissionsProvider>
         </AuthProvider>

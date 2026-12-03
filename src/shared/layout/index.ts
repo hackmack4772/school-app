@@ -1,4 +1,4 @@
 export { AppBar } from './AppBar'
 export { ContextSwitcher } from './ContextSwitcher'
-export { LanguageSwitcher } from './LanguageSwitcher'
+export { AccountLanguage, LanguageSwitcher } from './LanguageSwitcher'
 export { SignOutButton } from './SignOutButton'

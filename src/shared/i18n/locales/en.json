@@ -16,6 +16,7 @@
     "languageRestartTitle": "Restart needed",
     "languageRestartBody": "The layout direction changes with this language. Close and reopen the app to apply it.",
     "restartNow": "Restart now",
+    "languageSaved": "Saved for your account",
     "later": "Later"
   },
   "errors": {

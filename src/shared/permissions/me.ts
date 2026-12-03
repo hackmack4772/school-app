@@ -1,8 +1,13 @@
-// GET /api/v1/me: the signed-in person's organisations, schools and permission keys.
+// GET /api/v1/me: the signed-in person's organisations, schools, permission keys and language.
+import { randomUUID } from 'expo-crypto'
 import { z } from 'zod'
+import { apiRequest } from '@/shared/api'
 
 export const MeSchema = z.object({
   personId: z.string(),
+  // Optional so a /me cached before the language fields still parses
+  preferredLocale: z.string().nullable().optional(),
+  effectiveLocale: z.string().optional(),
   platformPermissions: z.array(z.string()),
   organisations: z.array(
     z.object({
@@ -16,6 +21,15 @@ export const MeSchema = z.object({
   ),
 })
 export type Me = z.infer<typeof MeSchema>
+
+// PUT /api/v1/me/preferences: saves the language to the account (null = school default)
+export function savePreferredLocale(preferredLocale: string | null) {
+  return apiRequest('/me/preferences', {
+    method: 'PUT',
+    body: { preferredLocale },
+    headers: { 'Idempotency-Key': randomUUID() },
+  })
+}
 
 // One selectable context = one school in one organisation, with organisation-wide permissions merged in
 export type AppContext = {

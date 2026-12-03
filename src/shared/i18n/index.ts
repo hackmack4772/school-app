@@ -18,7 +18,7 @@ export type Language = (typeof languages)[number]['code']
 export const namespaces = Object.keys(en) as (keyof typeof en)[]
 
 const LANGUAGE_KEY = 'settings.language'
-const isLanguage = (l?: string | null): l is Language => languages.some(x => x.code === l)
+export const isLanguage = (l?: string | null): l is Language => languages.some(x => x.code === l)
 const deviceLanguage = getLocales()[0]?.languageCode
 
 void i18n.use(initReactI18next).init({

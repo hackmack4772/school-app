@@ -2,5 +2,5 @@ export { PermissionsProvider, useMe, useCurrentContext, usePermission, Can } fro
 export { RequirePermission } from './RequirePermission'
 export { P, type PermissionKey } from './keys'
 export { TABS, ALL_TAB_NAMES, roleOf, tabsFor, type Role, type TabDef, type TabName } from './tabs'
-export { contextsOf, MeSchema, type Me, type AppContext } from './me'
+export { contextsOf, MeSchema, savePreferredLocale, type Me, type AppContext } from './me'
 export { childLabel, type Child } from './children'
