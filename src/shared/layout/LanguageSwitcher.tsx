@@ -1,4 +1,4 @@
-// Language chips; switching to or from Arabic asks to restart so the layout flips direction.
+// Language chips; switching to or from Urdu asks to restart so the layout flips direction.
 import { useState } from 'react'
 import { View } from 'react-native'
 import { useTranslation } from 'react-i18next'

@@ -7,12 +7,12 @@ import * as Updates from 'expo-updates'
 import AsyncStorage from '@react-native-async-storage/async-storage'
 import en from './locales/en.json'
 import hi from './locales/hi.json'
-import ar from './locales/ar.json'
+import ur from './locales/ur.json'
 
 export const languages = [
   { code: 'en', label: 'English', rtl: false },
   { code: 'hi', label: 'हिन्दी', rtl: false },
-  { code: 'ar', label: 'العربية', rtl: true },
+  { code: 'ur', label: 'اردو', rtl: true },
 ] as const
 export type Language = (typeof languages)[number]['code']
 export const namespaces = Object.keys(en) as (keyof typeof en)[]
@@ -22,7 +22,7 @@ const isLanguage = (l?: string | null): l is Language => languages.some(x => x.c
 const deviceLanguage = getLocales()[0]?.languageCode
 
 void i18n.use(initReactI18next).init({
-  resources: { en, hi, ar },
+  resources: { en, hi, ur },
   lng: isLanguage(deviceLanguage) ? deviceLanguage : 'en',
   fallbackLng: 'en',
   ns: namespaces,

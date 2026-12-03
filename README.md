@@ -123,7 +123,7 @@ Features never import from other features; shared code goes in `src/shared/`.
    (`npm run i18n:check`). Dates and numbers use `formatDate` / `formatNumber` (Intl).
 6. **Accessible and responsive by default:** touchables get a role and label, targets are at least 44 pt, no
    fixed heights on text, use `start`/`end` not `left`/`right`, check 360 dp, tablet, font scale 1.3, dark mode
-   and Arabic.
+   and Urdu.
 7. Long lists use `FlatList`; images use `expo-image`.
 
 ## How it works
@@ -148,8 +148,8 @@ More); `people.child.read` or `fees.payment.pay_online` is a parent (Home, Fees,
 Neither shows "Not available for your role". Parents switch child in the app bar; teachers switch school when
 they have more than one. `/me` is cached on the phone so the app opens offline.
 
-**Languages.** English, Hindi, Arabic. Device language by default, choice saved. Arabic switches the layout to
-right-to-left, which needs an app restart (the app offers it).
+**Languages.** English, Hindi, Urdu. Device language by default, choice saved. Urdu switches the layout to
+right-to-left, which needs an app restart (the app offers it), and gets a taller line height (`typographyFor`).
 
 ## How to add a screen
 
@@ -157,7 +157,7 @@ right-to-left, which needs an app restart (the app offers it).
    inside `<Screen scroll={false}>`), `makeStyles`, `useTranslation('<feature>')`.
 2. Data: a fetch function in `api.ts`, a React Query hook in `hooks.ts`. Writes that create records use
    `outbox.enqueue({ method, path, body, dedupeKey, label })`.
-3. Strings: add keys under the feature's namespace in `src/shared/i18n/locales/en.json`, `hi.json`, `ar.json`.
+3. Strings: add keys under the feature's namespace in `src/shared/i18n/locales/en.json`, `hi.json`, `ur.json`.
 4. Route: add `app/<path>.tsx` that renders the screen inside `<RequirePermission permission={P.yourKey}>`
    (add the key to `src/shared/permissions/keys.ts` if new). Set its title in `app/_layout.tsx` with
    `<Stack.Screen name="<path>" options={{ title: t('<feature>:title') }} />` inside the signed-in group.

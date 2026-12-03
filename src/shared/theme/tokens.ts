@@ -55,6 +55,13 @@ export const typography = {
 } as const
 export type TypographyVariant = keyof typeof typography
 
+// Urdu glyphs are tall (Nastaliq), so these languages get more line height or the text clips
+const tallScriptLineScale: Record<string, number> = { ur: 1.35 }
+export const typographyFor = (variant: TypographyVariant, language?: string) => {
+  const scale = (language && tallScriptLineScale[language]) || 1
+  return { ...typography[variant], lineHeight: Math.round(typography[variant].lineHeight * scale) }
+}
+
 export const touch = { min: 44 } as const // minimum touch target (pt/dp)
 export const breakpoints = { small: 380, tablet: 768 } as const
 export const layout = { maxContentWidth: 960, iconSize: 22, skeletonLine: 14 } as const
