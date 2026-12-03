@@ -1,23 +1,15 @@
-# Weekly dependency PRs. Expo SDK packages move together: upgrade them with `npx expo install --fix`, not one by one.
+# One combined pull request a month for npm packages (minor and patch only). Major upgrades, Docker images and
+# GitHub Actions are updated by hand, on purpose, so the bot never opens a pile of branches.
 version: 2
 updates:
   - package-ecosystem: npm
     directory: /
-    schedule: { interval: weekly }
-    open-pull-requests-limit: 5
+    schedule: { interval: monthly }
+    open-pull-requests-limit: 1
     groups:
-      dev-tooling:
-        patterns: ['eslint*', 'prettier', 'jest*', '@testing-library/*', '@types/*']
+      all-packages:
+        patterns: ['*']
+        update-types: [minor, patch]
     ignore:
-      # SDK-pinned packages are upgraded with the Expo SDK
-      - dependency-name: 'expo*'
-        update-types: ['version-update:semver-major', 'version-update:semver-minor']
-      - dependency-name: 'react-native*'
-        update-types: ['version-update:semver-major', 'version-update:semver-minor']
-      - dependency-name: 'react'
-        update-types: ['version-update:semver-major', 'version-update:semver-minor']
-      - dependency-name: 'react-dom'
-        update-types: ['version-update:semver-major', 'version-update:semver-minor']
-  - package-ecosystem: github-actions
-    directory: /
-    schedule: { interval: weekly }
+      - dependency-name: '*'
+        update-types: ['version-update:semver-major']

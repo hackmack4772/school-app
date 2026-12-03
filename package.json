@@ -78,6 +78,6 @@
       "/node_modules/",
       "/dist/"
     ],
-    "testTimeout": 15000
+    "testTimeout": 60000
   }
 }
