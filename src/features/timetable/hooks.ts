@@ -9,7 +9,7 @@ export function useMyToday(schoolId: string | null) {
     queryKey: ['timetable', 'today', schoolId],
     queryFn: () => fetchMyToday(schoolId!),
     enabled: !!schoolId,
-    select: d => byTime(d.entries),
+    select: d => ({ ...d, entries: byTime(d.entries) }),
   })
 }
 
@@ -31,7 +31,8 @@ export function useNow() {
   return now
 }
 
-const byTime = (entries: TimetableEntry[]) => [...entries].sort((a, b) => a.startsAt.localeCompare(b.startsAt))
+const byTime = <T extends TimetableEntry>(entries: T[]) =>
+  [...entries].sort((a, b) => a.startsAt.localeCompare(b.startsAt))
 
 // The period running at this moment (start included, end excluded); device time is taken as school time
 export function currentPeriodId(entries: TimetableEntry[], now: Date): string | null {

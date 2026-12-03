@@ -14,10 +14,11 @@ type Props = {
   pending: boolean
   saved: boolean
   locked?: boolean
+  readOnly?: boolean // can view but not mark (period register outside the caller's lessons or window)
   onAllPresent: () => void
 }
 
-export function RegisterSummary({ date, submittedAt, marks, pending, saved, locked, onAllPresent }: Props) {
+export function RegisterSummary({ date, submittedAt, marks, pending, saved, locked, readOnly, onAllPresent }: Props) {
   const { t } = useTranslation('attendance')
   const s = useStyles()
   const count = (st: Mark['status']) => formatNumber(marks.filter(m => m.status === st).length)
@@ -55,7 +56,7 @@ export function RegisterSummary({ date, submittedAt, marks, pending, saved, lock
           onDuty: count('on_duty'),
         })}
       </AppText>
-      {!locked && <Button kind="secondary" label={t('allPresent')} onPress={onAllPresent} />}
+      {!locked && !readOnly && <Button kind="secondary" label={t('allPresent')} onPress={onAllPresent} />}
     </View>
   )
 }

@@ -8,6 +8,9 @@ const KNOWN = [
   'unauthenticated',
   'rate-limited',
   'attendance-locked',
+  'period-mode',
+  'daily-mode',
+  'period-not-started',
 ]
 
 export function errorMessageKey(error: unknown): string {

@@ -2,9 +2,10 @@
 import { useCallback } from 'react'
 import { FlatList, View } from 'react-native'
 import { useTranslation } from 'react-i18next'
+import { ApiError } from '@/shared/api'
 import { useCurrentContext } from '@/shared/permissions'
 import { makeStyles } from '@/shared/theme'
-import { Button, ErrorState, LoadingSkeleton, Screen, useBreakpoint } from '@/shared/ui'
+import { Button, EmptyState, ErrorState, LoadingSkeleton, Screen, useBreakpoint } from '@/shared/ui'
 import type { RegisterStudent } from '../api'
 import { MarkRow } from '../components/MarkRow'
 import { RegisterSummary } from '../components/RegisterSummary'
@@ -37,6 +38,9 @@ export function AttendanceRegisterScreen({ sectionId }: { sectionId: string }) {
   )
 
   if (query.isPending) return <LoadingSkeleton lines={6} />
+  // Period mode: the day comes from the lessons, each marked from Home (409 period-mode or the register's flag)
+  if (query.data?.markingMode === 'period' || isPeriodMode(query.error))
+    return <EmptyState icon="clock" title={t('attendance:periodModeTitle')} body={t('attendance:periodModeBody')} />
   // A failed refresh (e.g. offline) keeps showing the last register we have
   if (!query.data) return <ErrorState error={query.error} onRetry={() => void query.refetch()} />
 
@@ -80,6 +84,8 @@ export function AttendanceRegisterScreen({ sectionId }: { sectionId: string }) {
     </Screen>
   )
 }
+
+const isPeriodMode = (e: unknown) => e instanceof ApiError && e.code === 'period-mode'
 
 const useStyles = makeStyles(t => ({
   list: { padding: t.spacing.lg, width: '100%', maxWidth: t.layout.maxContentWidth, alignSelf: 'center' },

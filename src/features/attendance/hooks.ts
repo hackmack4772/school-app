@@ -6,8 +6,11 @@ import { useOutbox } from '@/shared/offline'
 import { hapticSuccess, toast } from '@/shared/ui'
 import {
   fetchMySections,
+  fetchPeriodRegister,
   fetchRegister,
+  periodKey,
   queueAttendance,
+  queuePeriodAttendance,
   registerKey,
   type AttendanceStatus,
   type Mark,
@@ -31,9 +34,25 @@ export function useRegisterQuery(schoolId: string | null, sectionId: string, dat
   })
 }
 
+// One lesson's register (period mode); same cache-while-offline behaviour as the daily one
+export function usePeriodRegisterQuery(schoolId: string | null, date: string, periodId: string, groupId: string) {
+  return useQuery({
+    queryKey: ['attendance', 'period', schoolId, date, periodId, groupId],
+    queryFn: () => fetchPeriodRegister(schoolId!, date, periodId, groupId),
+    enabled: !!schoolId,
+  })
+}
+
 // Marks of this register still waiting in the outbox (they are the current state until sent)
 export function usePendingMarks(sectionId: string, date: string): Mark[] | null {
-  const key = registerKey(sectionId, date)
+  return usePendingFor(registerKey(sectionId, date))
+}
+
+export function usePeriodPendingMarks(date: string, periodId: string, groupId: string): Mark[] | null {
+  return usePendingFor(periodKey(date, periodId, groupId))
+}
+
+function usePendingFor(key: string): Mark[] | null {
   const item = useOutbox().pending.find(i => i.dedupeKey === key)
   return (item?.body as { marks?: Mark[] } | undefined)?.marks ?? null
 }
@@ -59,24 +78,58 @@ export function useRegister(students: RegisterStudent[], pendingMarks: Mark[] | 
 }
 
 export function useSaveAttendance(schoolId: string | null, sectionId: string, date: string, pending: boolean) {
+  const queue = useCallback(
+    (marks: Mark[], label: string) => queueAttendance({ schoolId: schoolId!, sectionId, date, marks, label }),
+    [schoolId, sectionId, date],
+  )
+  return useQueuedSave(schoolId, [['attendance', 'register', schoolId, sectionId, date]], pending, queue)
+}
+
+// Once sent, the lesson and the Home "today" card (Marked) are reloaded
+export function useSavePeriodAttendance(
+  schoolId: string | null,
+  date: string,
+  periodId: string,
+  groupId: string,
+  pending: boolean,
+) {
+  const queue = useCallback(
+    (marks: Mark[], label: string) =>
+      queuePeriodAttendance({ schoolId: schoolId!, date, periodId, groupId, marks, label }),
+    [schoolId, date, periodId, groupId],
+  )
+  const reload = [
+    ['attendance', 'period', schoolId, date, periodId, groupId],
+    ['timetable', 'today', schoolId],
+  ]
+  return useQueuedSave(schoolId, reload, pending, queue)
+}
+
+// Queue the save in the outbox; once the queued item has been sent, reload the given queries
+function useQueuedSave(
+  schoolId: string | null,
+  reloadKeys: unknown[][],
+  pending: boolean,
+  queue: (marks: Mark[], label: string) => Promise<unknown>,
+) {
   const [saving, setSaving] = useState(false)
   const [saved, setSaved] = useState(false)
   const queryClient = useQueryClient()
 
-  // Once the queued save is sent, reload the register to get the server's marks and submitted time
+  const keys = JSON.stringify(reloadKeys)
   const wasPending = useRef(pending)
   useEffect(() => {
     if (wasPending.current && !pending)
-      void queryClient.invalidateQueries({ queryKey: ['attendance', 'register', schoolId, sectionId, date] })
+      (JSON.parse(keys) as unknown[][]).forEach(queryKey => void queryClient.invalidateQueries({ queryKey }))
     wasPending.current = pending
-  }, [pending, queryClient, schoolId, sectionId, date])
+  }, [pending, queryClient, keys])
 
   const save = useCallback(
     async (marks: Mark[], label: string) => {
       if (!schoolId || saving) return
       setSaving(true)
       try {
-        await queueAttendance({ schoolId, sectionId, date, marks, label })
+        await queue(marks, label)
         setSaved(true)
         hapticSuccess()
         toast.show(i18n.t('attendance:saved'), 'success')
@@ -84,7 +137,7 @@ export function useSaveAttendance(schoolId: string | null, sectionId: string, da
         setSaving(false)
       }
     },
-    [schoolId, sectionId, date, saving],
+    [schoolId, saving, queue],
   )
   return { save, saving, saved }
 }

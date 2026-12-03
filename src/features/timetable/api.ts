@@ -19,8 +19,17 @@ export type TimetableEntry = {
   teachers: { membershipId: string; displayName: string }[]
 }
 
+// /me/today only (period-attendance-substitution.md): substitutes, cover and whether the lesson's register is taken
+type Person = { membershipId: string; displayName: string }
+export type TodayEntry = TimetableEntry & {
+  substitute?: boolean // the caller covers this lesson for originalTeacher
+  originalTeacher?: Person | null
+  coveredBy?: { membershipId: string; displayName: string | null } | null // the caller's own lesson, taught today by someone else
+  attendanceMarked?: boolean | null // null: the class takes a daily register
+}
+
 // GET /schools/:schoolId/timetable/me/today (no entries on a day off)
-export type MyToday = { date: string; weekday: number; entries: TimetableEntry[] }
+export type MyToday = { date: string; weekday: number; entries: TodayEntry[] }
 
 // GET /me/children/:studentId/timetable: every lesson in effect today whose group includes the child
 export type ChildTimetable = {

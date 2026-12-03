@@ -30,7 +30,10 @@
     "conflict": "Someone else changed this first. Reload and try again.",
     "server": "The school server had a problem. Please try again later.",
     "unknown": "Something went wrong. Please try again.",
-    "attendance-locked": "This register is locked. Ask the office for a correction."
+    "attendance-locked": "This register is locked. Ask the office for a correction.",
+    "period-mode": "This class takes attendance by period. Mark each lesson from the Home tab.",
+    "daily-mode": "This class takes a daily register, not attendance by period.",
+    "period-not-started": "This lesson has not opened for marking yet. Try again from 10 minutes before it starts."
   },
   "auth": {
     "tagline": "Attendance, fees and messages for your school, in one app",
@@ -97,7 +100,12 @@
     "dayOff": "No classes today",
     "dayOffBody": "Your timetable has no periods today.",
     "empty": "No timetable yet",
-    "emptyBody": "The school has not published a timetable for this class."
+    "emptyBody": "The school has not published a timetable for this class.",
+    "markAttendance": "Mark attendance",
+    "marked": "Marked",
+    "markHint": "Opens the register for {{subject}}",
+    "substitutingFor": "Substituting for {{name}}",
+    "coveredBy": "Covered by {{name}}"
   },
   "exams": {
     "myMarks": "My marks",
@@ -206,7 +214,18 @@
     "on_duty": "On duty",
     "suggested": "Approved: {{status}}",
     "locked": "Locked",
-    "lockedBody": "This register is locked and can no longer be changed here. Ask the office for a correction."
+    "lockedBody": "This register is locked and can no longer be changed here. Ask the office for a correction.",
+    "periodTitle": "Lesson register",
+    "periodLabel": "Period {{label}}",
+    "periodRoom": "Room {{name}}",
+    "substituteTag": "Substitute: {{name}}",
+    "substitutingFor": "Substituting for {{name}}",
+    "periodModeTitle": "This class takes attendance by period",
+    "periodModeBody": "There is no daily register for this class. Mark each lesson from Today’s classes on the Home tab.",
+    "periodNotOpen": "This lesson opens for marking 10 minutes before it starts.",
+    "periodNotYours": "You can see this lesson but only its teacher or substitute can mark it.",
+    "periodDailyMode": "This class takes a daily register, not attendance by period.",
+    "markedBy": "Marked by {{name}}"
   },
   "offline": {
     "pendingCount_one": "{{count}} item waiting to send",

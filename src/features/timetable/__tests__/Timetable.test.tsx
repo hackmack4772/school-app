@@ -1,12 +1,13 @@
 import '@/shared/i18n'
 import { fireEvent, render, screen } from '@testing-library/react-native'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import type { TimetableEntry } from '../api'
+import { router } from 'expo-router'
+import type { TimetableEntry, TodayEntry } from '../api'
 import { TodayCard } from '../components/TodayCard'
 import { ChildTimetableScreen } from '../screens/ChildTimetableScreen'
 
 jest.mock('@/shared/permissions', () => ({
-  P: { sectionRead: 'acad.section.read' },
+  P: { sectionRead: 'acad.section.read', attendanceMark: 'attendance.section.mark' },
   usePermission: () => true,
   useCurrentContext: () => ({
     current: { schoolId: 'school-1' },
@@ -16,7 +17,7 @@ jest.mock('@/shared/permissions', () => ({
 }))
 
 const API = 'http://localhost:3000/api/v1'
-const entry = (over: Partial<TimetableEntry>): TimetableEntry => ({
+const entry = (over: Partial<TodayEntry>): TodayEntry => ({
   weekday: 4,
   periodId: 'p1',
   periodLabel: '1',
@@ -35,7 +36,7 @@ const entry = (over: Partial<TimetableEntry>): TimetableEntry => ({
 })
 const answering = (body: unknown) =>
   jest.fn(async () => ({ ok: true, status: 200, json: async () => body })) as unknown as typeof fetch
-const today = (entries: TimetableEntry[]) => ({ date: '2026-12-03', weekday: 4, entries })
+const today = (entries: TodayEntry[]) => ({ date: '2026-12-03', weekday: 4, entries })
 const week = (entries: TimetableEntry[]) => ({
   studentId: 'student-1',
   displayName: 'Aarav Sharma',
@@ -81,6 +82,46 @@ describe('TodayCard', () => {
     const order = screen.getAllByText(/^Period \d$/).map(n => n.props.children)
     expect(order).toEqual(['Period 1', 'Period 2', 'Period 3'])
     expect(globalThis.fetch).toHaveBeenCalledWith(`${API}/schools/school-1/timetable/me/today`, expect.anything())
+  })
+
+  it('in period mode offers the register per lesson and labels substitute and covered lessons', async () => {
+    const push = jest.spyOn(router, 'push').mockImplementation(() => {})
+    globalThis.fetch = answering(
+      today([
+        entry({ attendanceMarked: false }),
+        entry({
+          periodId: 'p2',
+          startsAt: '08:50',
+          endsAt: '09:35',
+          groupId: 'g2',
+          attendanceMarked: true,
+          substitute: true,
+          originalTeacher: { membershipId: 'm9', displayName: 'Suresh Rao' },
+        }),
+        entry({
+          periodId: 'p3',
+          startsAt: '09:40',
+          endsAt: '10:25',
+          attendanceMarked: false,
+          coveredBy: { membershipId: 'm7', displayName: 'Anita Das' },
+        }),
+        entry({ periodId: 'p4', startsAt: '10:30', endsAt: '11:15', attendanceMarked: null }), // daily-mode class: no register here
+      ]),
+    )
+    await renderWith(<TodayCard />)
+
+    expect(await screen.findByText('Mark attendance')).toBeTruthy()
+    expect(screen.getByText('Marked')).toBeTruthy()
+    expect(screen.getByText('9-B · Room 101 · Substituting for Suresh Rao')).toBeTruthy()
+    expect(screen.getByText('9-B · Room 101 · Covered by Anita Das')).toBeTruthy()
+    expect(screen.queryByTestId('today-p3-mark')).toBeNull()
+    expect(screen.queryByTestId('today-p4-mark')).toBeNull()
+
+    await fireEvent.press(screen.getByTestId('today-p2-mark'))
+    expect(push).toHaveBeenCalledWith({
+      pathname: '/attendance/period/[date]/[periodId]/[groupId]',
+      params: { date: '2026-12-03', periodId: 'p2', groupId: 'g2' },
+    })
   })
 
   it('says so on a day off', async () => {

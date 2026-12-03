@@ -81,6 +81,10 @@ function RootStack() {
       <Stack.Protected guard={signedIn}>
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
         <Stack.Screen name="attendance/[sectionId]" options={{ title: t('attendance:registerTitle') }} />
+        <Stack.Screen
+          name="attendance/period/[date]/[periodId]/[groupId]"
+          options={{ title: t('attendance:periodTitle') }}
+        />
         <Stack.Screen name="leave" options={{ title: t('leave:title') }} />
         <Stack.Screen name="timetable/[studentId]" options={{ title: t('timetable:title') }} />
         <Stack.Screen name="results/[studentId]" options={{ title: t('exams:resultsTitle') }} />
