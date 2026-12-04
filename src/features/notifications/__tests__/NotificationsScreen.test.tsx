@@ -177,6 +177,26 @@ describe('NotificationsScreen', () => {
     })
   })
 
+  it('opens Consent from a paper consent notice and the requests from a correction decision', async () => {
+    const data = { studentId: 'student-1', schoolId: 'school-1' }
+    globalThis.fetch = server([
+      note({ id: 'p1', kind: 'consent_recorded', title: 'Consent recorded on paper', body: '', data }),
+      note({ id: 'p2', kind: 'profile_correction', title: 'Correction approved', body: '', data }),
+    ])
+    await renderScreen()
+    await fireEvent.press(await screen.findByTestId('notification-p1'))
+    expect(screen.getByTestId('notification-p1-icon').props.children).toBe('shield')
+    expect(router.push).toHaveBeenCalledWith({
+      pathname: '/child/[studentId]/consent',
+      params: { studentId: 'student-1' },
+    })
+    await fireEvent.press(screen.getByTestId('notification-p2'))
+    expect(router.push).toHaveBeenCalledWith({
+      pathname: '/child/[studentId]/correction',
+      params: { studentId: 'student-1' },
+    })
+  })
+
   it('shows calendar notices per change and opens the Calendar for a child of that school', async () => {
     const event = (id: string, change: 'new' | 'changed' | 'cancelled') =>
       note({

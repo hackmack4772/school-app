@@ -6,9 +6,9 @@ const VARIANT = (process.env.APP_VARIANT ?? 'development') as Variant
 
 // Different name, id and scheme per variant so all three can be installed side by side
 const VARIANTS: Record<Variant, { name: string; id: string; scheme: string }> = {
-  development: { name: 'School (Dev)', id: 'com.schoolplatform.app.dev', scheme: 'schoolapp-dev' },
-  preview: { name: 'School (Preview)', id: 'com.schoolplatform.app.preview', scheme: 'schoolapp-preview' },
-  production: { name: 'School', id: 'com.schoolplatform.app', scheme: 'schoolapp' },
+  development: { name: 'Schoolday (Dev)', id: 'com.schoolplatform.app.dev', scheme: 'schoolapp-dev' },
+  preview: { name: 'Schoolday (Preview)', id: 'com.schoolplatform.app.preview', scheme: 'schoolapp-preview' },
+  production: { name: 'Schoolday', id: 'com.schoolplatform.app', scheme: 'schoolapp' },
 }
 const v = VARIANTS[VARIANT] ?? VARIANTS.development
 
@@ -22,7 +22,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   scheme: v.scheme,
   version: '1.0.0',
   orientation: 'default', // phones and tablets, portrait and landscape
-  icon: './assets/icon.png',
+  icon: './assets/chinar-icon.png',
   userInterfaceStyle: 'automatic', // light and dark mode
   runtimeVersion: { policy: 'fingerprint' },
   updates: EAS_PROJECT_ID ? { url: `https://u.expo.dev/${EAS_PROJECT_ID}` } : { enabled: false },
@@ -34,23 +34,23 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     package: v.id,
     allowBackup: false, // keep tokens and the offline queue out of cloud backups
     adaptiveIcon: {
-      backgroundColor: '#E6F4FE',
-      foregroundImage: './assets/android-icon-foreground.png',
-      backgroundImage: './assets/android-icon-background.png',
-      monochromeImage: './assets/android-icon-monochrome.png',
+      backgroundColor: '#29203F',
+      foregroundImage: './assets/chinar-adaptive.png',
+
+      monochromeImage: './assets/chinar-adaptive.png',
     },
     predictiveBackGestureEnabled: false,
   },
   web: {
     bundler: 'metro',
     output: 'single',
-    favicon: './assets/favicon.png',
+    favicon: './assets/chinar-favicon.png',
   },
   plugins: [
     ['expo-router', { asyncRoutes: { web: true } }], // web loads each route lazily
     'expo-secure-store',
     'expo-localization',
-    ['expo-notifications', { color: '#1D4ED8' }],
+    ['expo-notifications', { color: '#644588' }],
     'expo-status-bar',
     'expo-web-browser',
     'expo-image',

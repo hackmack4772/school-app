@@ -11,6 +11,12 @@ const KNOWN = [
   'period-mode',
   'daily-mode',
   'period-not-started',
+  'consent-not-allowed',
+  'consent-not-given',
+  'notice-outdated',
+  'correction-pending',
+  'nothing-to-correct',
+  'student-withdrawn',
 ]
 
 export function errorMessageKey(error: unknown): string {

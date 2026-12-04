@@ -1,13 +1,10 @@
-// Sign-in with Keycloak (authorization code + PKCE), session restore on start, expiry and sign-out.
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
-import { exchangeCodeAsync, makeRedirectUri, useAuthRequest, useAutoDiscovery } from 'expo-auth-session'
-import * as WebBrowser from 'expo-web-browser'
-import Constants from 'expo-constants'
 import { useQueryClient } from '@tanstack/react-query'
 import { env } from '@/config/env'
 import { configureApiAuth } from '@/shared/api'
 import {
   currentPersonId,
+  subjectOf,
   endSession,
   getAccessToken,
   refreshTokens,
@@ -16,7 +13,6 @@ import {
   toTokens,
 } from './session'
 
-WebBrowser.maybeCompleteAuthSession() // closes the popup on web after the redirect
 
 type Status = 'loading' | 'signedOut' | 'signedIn'
 type AuthValue = {
@@ -24,25 +20,16 @@ type AuthValue = {
   personId: string | null // token `sub`, owner of queued writes
   expired: boolean // last session ended because it expired, not by the user
   ready: boolean // discovery loaded, the sign-in button can be pressed
-  signIn: () => Promise<boolean>
+  signIn: (email: string, password: string) => Promise<boolean>
   signOut: (opts: { discard: boolean }) => Promise<void>
 }
 
 const AuthContext = createContext<AuthValue | null>(null)
-const scheme = Constants.expoConfig?.scheme
-const redirectUri = makeRedirectUri({ scheme: Array.isArray(scheme) ? scheme[0] : (scheme ?? 'schoolapp') })
-
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [status, setStatus] = useState<Status>('loading')
   const [personId, setPersonId] = useState<string | null>(null)
   const [expired, setExpired] = useState(false)
   const queryClient = useQueryClient()
-  const discovery = useAutoDiscovery(env.oidcIssuer)
-  const [request, , promptAsync] = useAuthRequest(
-    { clientId: env.oidcClientId, scopes: ['openid', 'profile', 'email'], redirectUri, usePKCE: true },
-    discovery,
-  )
-
   const end = useCallback(
     async (userInitiated: boolean, discard: boolean) => {
       await endSession({ userInitiated, discard })
@@ -63,29 +50,29 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     })
   }, [end])
 
-  const signIn = useCallback(async () => {
-    if (!request || !discovery) return false
-    const result = await promptAsync()
-    if (result.type !== 'success' || !result.params.code) return false
-    const r = await exchangeCodeAsync(
-      {
-        clientId: env.oidcClientId,
-        code: result.params.code,
-        redirectUri,
-        extraParams: { code_verifier: request.codeVerifier ?? '' },
-      },
-      discovery,
-    )
-    await startSession(toTokens(r))
+  const signIn = useCallback(async (email: string, password: string) => {
+    const response = await fetch(env.oidcIssuer + '/protocol/openid-connect/token', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams({
+        grant_type: 'password', client_id: env.oidcClientId,
+        username: email.trim().toLowerCase(), password, scope: 'openid profile email',
+      }).toString(),
+    })
+    if (!response.ok) return false
+    const token = await response.json()
+    if (!subjectOf(token.access_token) || !token.refresh_token || !(token.expires_in > 0)) return false
+    await startSession(toTokens({ accessToken: token.access_token, refreshToken: token.refresh_token,
+      idToken: token.id_token, expiresIn: token.expires_in }))
     setPersonId(currentPersonId())
     setExpired(false)
     setStatus('signedIn')
     return true
-  }, [request, discovery, promptAsync])
+  }, [])
 
   const value = useMemo(
-    () => ({ status, personId, expired, ready: !!request && !!discovery, signIn, signOut }),
-    [status, personId, expired, request, discovery, signIn, signOut],
+    () => ({ status, personId, expired, ready: status !== 'loading', signIn, signOut }),
+    [status, personId, expired, signIn, signOut],
   )
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
 }

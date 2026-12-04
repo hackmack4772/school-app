@@ -1,16 +1,12 @@
 // Push stub: ask permission and get the Expo push token. Sending it to the backend is a TODO.
 import { Platform } from 'react-native'
 import Constants from 'expo-constants'
-import {
-  AndroidImportance,
-  getExpoPushTokenAsync,
-  requestPermissionsAsync,
-  setNotificationChannelAsync,
-} from 'expo-notifications'
 
 export async function registerForPush(): Promise<string | null> {
   if (Platform.OS === 'web') return null
   try {
+    const { AndroidImportance, getExpoPushTokenAsync, requestPermissionsAsync, setNotificationChannelAsync } =
+      await import('expo-notifications')
     if (Platform.OS === 'android') {
       await setNotificationChannelAsync('default', { name: 'default', importance: AndroidImportance.DEFAULT })
     }

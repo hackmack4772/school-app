@@ -1,3 +1,4 @@
+import '../global.css'
 // Root: providers, global error boundary, toasts, and a stack that only exposes signed-in routes with a session.
 import { useEffect, useState, type ReactNode } from 'react'
 import { Stack } from 'expo-router'
@@ -89,6 +90,9 @@ function RootStack() {
         <Stack.Screen name="timetable/[studentId]" options={{ title: t('timetable:title') }} />
         <Stack.Screen name="results/[studentId]" options={{ title: t('exams:resultsTitle') }} />
         <Stack.Screen name="report-card/[studentId]" options={{ title: t('reportCards:title') }} />
+        <Stack.Screen name="child/[studentId]/index" options={{ title: t('profile:title') }} />
+        <Stack.Screen name="child/[studentId]/consent" options={{ title: t('profile:consent.title') }} />
+        <Stack.Screen name="child/[studentId]/correction" options={{ title: t('profile:correction.title') }} />
         <Stack.Screen name="marks" options={{ title: t('exams:myMarks') }} />
         <Stack.Screen name="mark-sheet/[paperId]/[groupId]" options={{ title: t('exams:sheetTitle') }} />
         <Stack.Screen name="announcement/[id]" options={{ title: t('notifications:announcementTitle') }} />
@@ -96,6 +100,7 @@ function RootStack() {
       </Stack.Protected>
       <Stack.Protected guard={!signedIn}>
         <Stack.Screen name="(auth)/login" options={{ headerShown: false }} />
+        <Stack.Screen name="(auth)/activate" options={{ title: t('auth:activate') }} />
       </Stack.Protected>
     </Stack>
   )

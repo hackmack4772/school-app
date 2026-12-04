@@ -1,6 +1,7 @@
 // Surface container; pressable when onPress is given.
 import type { ReactNode } from 'react'
-import { Pressable, View, type StyleProp, type ViewStyle } from 'react-native'
+import { Pressable, type StyleProp, type ViewStyle } from 'react-native'
+import { CardSurface } from './primitives/Card'
 import { makeStyles } from '@/shared/theme'
 
 type Props = {
@@ -15,9 +16,9 @@ export function Card({ children, onPress, accessibilityLabel, style, testID }: P
   const s = useStyles()
   if (!onPress)
     return (
-      <View style={[s.card, style]} testID={testID}>
+      <CardSurface style={[s.surface, style]} testID={testID}>
         {children}
-      </View>
+      </CardSurface>
     )
   return (
     <Pressable
@@ -33,11 +34,12 @@ export function Card({ children, onPress, accessibilityLabel, style, testID }: P
 }
 
 const useStyles = makeStyles(t => ({
+  surface: { backgroundColor: t.colors.glass, borderColor: t.colors.border },
   card: {
     gap: t.spacing.sm,
     padding: t.spacing.lg,
-    backgroundColor: t.colors.surface,
-    borderRadius: t.radius.lg,
+    backgroundColor: t.colors.glass,
+    borderRadius: 22,
     borderWidth: 1,
     borderColor: t.colors.border,
   },

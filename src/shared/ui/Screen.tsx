@@ -21,6 +21,7 @@ export function Screen({ children, scroll = true, padded = true, refreshing, onR
   const content = [s.content, padded && s.padded]
   return (
     <SafeAreaView style={s.screen} edges={edges ?? ['left', 'right', 'bottom']}>
+      <View pointerEvents="none" aria-hidden style={s.wash} />
       <StatusBar style={t.dark ? 'light' : 'dark'} />
       <KeyboardAvoidingView style={s.flex} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
         {scroll ? (
@@ -45,7 +46,16 @@ export function Screen({ children, scroll = true, padded = true, refreshing, onR
 }
 
 const useStyles = makeStyles(t => ({
-  screen: { flex: 1, backgroundColor: t.colors.background },
+  screen: { flex: 1, backgroundColor: t.colors.background, overflow: 'hidden' },
+  wash: {
+    position: 'absolute',
+    top: -245,
+    end: -100,
+    width: 490,
+    height: 490,
+    borderRadius: 245,
+    backgroundColor: t.colors.mist,
+  },
   flex: { flex: 1 },
   // Content is centred and capped on tablets so lines stay readable
   content: { gap: t.spacing.md, width: '100%', maxWidth: t.layout.maxContentWidth, alignSelf: 'center' },

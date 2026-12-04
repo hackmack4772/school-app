@@ -28,16 +28,8 @@ export function ListItem({
 }: Props) {
   const s = useStyles()
   const t = useTheme()
-  return (
-    <Pressable
-      testID={testID}
-      disabled={!onPress}
-      accessibilityRole={onPress ? 'button' : undefined}
-      accessibilityLabel={subtitle ? `${title}, ${subtitle}` : title}
-      accessibilityState={{ selected: !!selected }}
-      onPress={onPress}
-      style={({ pressed }) => [s.row, (pressed || selected) && s.active]}
-    >
+  const content = (
+    <>
       {icon ? (
         <Feather testID={testID && `${testID}-icon`} name={icon} size={t.layout.iconSize} color={t.colors[iconColor]} />
       ) : null}
@@ -57,6 +49,24 @@ export function ListItem({
           color={t.colors.textMuted}
         />
       )}
+    </>
+  )
+  if (!onPress)
+    return (
+      <View testID={testID} style={[s.row, selected && s.active]}>
+        {content}
+      </View>
+    )
+  return (
+    <Pressable
+      testID={testID}
+      accessibilityRole="button"
+      accessibilityLabel={subtitle ? `${title}, ${subtitle}` : title}
+      accessibilityState={{ selected: !!selected }}
+      onPress={onPress}
+      style={({ pressed }) => [s.row, (pressed || selected) && s.active]}
+    >
+      {content}
     </Pressable>
   )
 }

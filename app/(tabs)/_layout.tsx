@@ -1,5 +1,6 @@
 // Bottom tabs chosen from the current context's permissions (teacher or parent set); no role = explanation screen.
 import { Tabs } from 'expo-router'
+import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { Feather } from '@expo/vector-icons'
 import { useTranslation } from 'react-i18next'
 import { NoRoleScreen } from '@/features/auth/screens/NoRoleScreen'
@@ -12,6 +13,7 @@ import { ErrorState, Loading } from '@/shared/ui'
 export default function TabsLayout() {
   const { t } = useTranslation()
   const theme = useTheme()
+  const insets = useSafeAreaInsets()
   const me = useMe()
   const { current, role } = useCurrentContext()
   const unread = useUnreadCount(role === 'parent') // badge on the parent notifications tab
@@ -28,8 +30,25 @@ export default function TabsLayout() {
         lazy: true, // a tab's screen mounts on first visit
         header: ({ options }) => <AppBar title={options.title ?? ''} showSwitcher />,
         tabBarActiveTintColor: theme.colors.primary,
+        tabBarActiveBackgroundColor: theme.colors.mist,
+        tabBarItemStyle: { borderRadius: 22, marginVertical: 3 },
         tabBarInactiveTintColor: theme.colors.textMuted,
-        tabBarStyle: { backgroundColor: theme.colors.surface, borderTopColor: theme.colors.border },
+        sceneStyle: { backgroundColor: theme.colors.background },
+        tabBarHideOnKeyboard: true,
+        tabBarStyle: {
+          height: 60 + insets.bottom,
+          backgroundColor: theme.colors.glass,
+          borderWidth: 1,
+          borderColor: theme.colors.border,
+          borderTopColor: theme.colors.border,
+          borderRadius: 26,
+          marginHorizontal: 8,
+          marginVertical: 5,
+          maxWidth: 720,
+          width: '96%',
+          alignSelf: 'center',
+          paddingHorizontal: 4,
+        },
       }}
     >
       {visible.map(tab => (

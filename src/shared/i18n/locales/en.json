@@ -1,6 +1,6 @@
 {
   "common": {
-    "appName": "School",
+    "appName": "Schoolday",
     "loading": "Loading…",
     "retry": "Try again",
     "save": "Save",
@@ -33,10 +33,23 @@
     "attendance-locked": "This register is locked. Ask the office for a correction.",
     "period-mode": "This class takes attendance by period. Mark each lesson from the Home tab.",
     "daily-mode": "This class takes a daily register, not attendance by period.",
-    "period-not-started": "This lesson has not opened for marking yet. Try again from 10 minutes before it starts."
+    "period-not-started": "This lesson has not opened for marking yet. Try again from 10 minutes before it starts.",
+    "consent-not-allowed": "Only a guardian allowed to give consent can answer.",
+    "consent-not-given": "Consent is not given at the moment, so there is nothing to withdraw.",
+    "notice-outdated": "The notice has changed. Read the new notice and answer again.",
+    "correction-pending": "You already have a request waiting for the school.",
+    "nothing-to-correct": "Nothing in the request differs from the school’s record.",
+    "student-withdrawn": "This child has left the school, so the record cannot be changed."
   },
   "auth": {
-    "tagline": "Attendance, fees and messages for your school, in one app",
+    "emailLabel": "Email address",
+    "passwordLabel": "Password",
+    "activate": "Set up my account",
+    "inviteLink": "School invitation link",
+    "inviteHint": "Paste the link from your invitation email to verify your email and choose a password.",
+    "inviteContinue": "Continue with invitation",
+    "invalidInvite": "Use the complete invitation link from your school email.",
+    "tagline": "Made in Kashmir. Made for Kashmir.",
     "signIn": "Sign in",
     "signInHint": "Opens your school's secure sign-in page",
     "signOut": "Sign out",
@@ -69,6 +82,7 @@
     "notifications": "Notifications"
   },
   "home": {
+    "essentials": "School essentials",
     "teacherTitle": "Today",
     "teacherBody": "Your classes, pending registers and messages will appear here.",
     "registersCard": "Registers",
@@ -89,7 +103,8 @@
     "marksCard": "My marks",
     "marksBody": "Enter exam marks for your classes.",
     "resultsLink": "Results",
-    "reportCardLink": "Report card"
+    "reportCardLink": "Report card",
+    "profileLink": "Profile"
   },
   "timetable": {
     "title": "Timetable",
@@ -328,6 +343,199 @@
       "function": "Function",
       "holiday_note": "Holiday note",
       "other": "Other"
+    }
+  },
+  "profile": {
+    "title": "Profile",
+    "photo": "Photo of the child",
+    "admissionNo": "Admission no. {{number}}",
+    "completeness": "{{done}} of {{total}} details complete",
+    "healthAlert": "Health alert: {{note}}",
+    "section": {
+      "basic": "Details",
+      "contact": "Address and emergency contacts",
+      "health": "Health",
+      "identifiers": "Government IDs",
+      "documents": "Documents",
+      "consent": "Consent"
+    },
+    "field": {
+      "firstName": "First name",
+      "lastName": "Last name",
+      "nameLocal": "Name in Urdu or Hindi script",
+      "nameAsInAadhaar": "Name as on Aadhaar",
+      "fatherName": "Father’s name",
+      "motherName": "Mother’s name",
+      "dateOfBirth": "Date of birth",
+      "gender": "Gender",
+      "motherTongue": "Mother tongue",
+      "nationality": "Nationality",
+      "bloodGroup": "Blood group",
+      "address": "Address"
+    },
+    "address": {
+      "line1": "Address line 1",
+      "line2": "Address line 2",
+      "city": "City or village",
+      "district": "District",
+      "state": "State or union territory",
+      "pincode": "PIN code"
+    },
+    "placeholder": {
+      "firstName": "e.g. Aarav",
+      "lastName": "e.g. Sharma",
+      "nameLocal": "The name as written in Urdu or Hindi",
+      "nameAsInAadhaar": "Exactly as printed on the Aadhaar card",
+      "fatherName": "e.g. Rakesh Sharma",
+      "motherName": "e.g. Priya Sharma",
+      "dateOfBirth": "YYYY-MM-DD, e.g. 2011-08-14",
+      "motherTongue": "e.g. Kashmiri",
+      "address": {
+        "line1": "House number and street",
+        "line2": "Locality or landmark (optional)",
+        "city": "e.g. Srinagar",
+        "district": "e.g. Srinagar",
+        "state": "e.g. Jammu and Kashmir",
+        "pincode": "6 digits, e.g. 190001"
+      },
+      "note": "Tell the school anything else that is wrong"
+    },
+    "gender": {
+      "female": "Female",
+      "male": "Male",
+      "other": "Other",
+      "undisclosed": "Not disclosed"
+    },
+    "bloodUnknown": "Not known",
+    "emergencyContact": "Emergency contact {{position}}",
+    "allergies": "Allergies",
+    "conditions": "Medical conditions",
+    "healthNotes": "Notes",
+    "identifier": {
+      "apaar": "APAAR ID",
+      "pen": "PEN (Permanent Education Number)",
+      "boardRegistration": "Board registration no.",
+      "boardRoll": "Board roll no.",
+      "aadhaar": "Aadhaar"
+    },
+    "apaarStatus": {
+      "generated": "Generated",
+      "refused": "Parent refused",
+      "not_generated": "Not generated yet"
+    },
+    "masked": "•••• {{last4}}",
+    "maskedHint": "Only the last four characters are shown, to keep these numbers safe.",
+    "sighted": "Card seen by the school",
+    "documentType": {
+      "birth_certificate": "Birth certificate",
+      "transfer_certificate": "Transfer certificate",
+      "previous_report_card": "Previous report card",
+      "address_proof": "Address proof",
+      "category_certificate": "Category certificate",
+      "medical_certificate": "Medical certificate",
+      "consent_form": "Consent form",
+      "other": "Other document"
+    },
+    "verified": "Verified",
+    "notVerified": "Not verified yet",
+    "noDocuments": "The school holds no documents yet.",
+    "notRecorded": "Not recorded",
+    "missingList": "Still needed: {{items}}",
+    "missing": {
+      "photo": "photo",
+      "address": "address",
+      "motherTongue": "mother tongue",
+      "socialCategory": "category",
+      "bloodGroup": "blood group",
+      "pen": "PEN",
+      "apaar": "APAAR ID",
+      "emergencyContact": "emergency contact",
+      "primaryGuardian": "main guardian",
+      "birthCertificate": "birth certificate",
+      "coreConsent": "consent for school records",
+      "parentName": "father’s or mother’s name",
+      "dobProof": "proof of date of birth"
+    },
+    "consentBody": "See what you have agreed to. You can change your answer at any time.",
+    "consent": {
+      "title": "Consent",
+      "readOnly": "Only a guardian allowed to give consent can answer. You can read the answers here.",
+      "purpose": {
+        "core_records": "School records: admission, attendance, marks, fees and contact",
+        "photo_publication": "Photos on the school website, social media and printed material",
+        "third_party_sharing": "Sharing with outside services such as learning tools and insurers",
+        "whatsapp_sms": "Messages on WhatsApp and SMS",
+        "apaar": "APAAR ID through UDISE+",
+        "winter_classes": "Winter tutorials and remedial classes"
+      },
+      "state": {
+        "given": "Consent given",
+        "refused": "Refused",
+        "withdrawn": "Withdrawn",
+        "none": "No answer"
+      },
+      "method": {
+        "app": "in the app",
+        "paper": "on paper at school"
+      },
+      "answeredBy": "{{name}} · {{date}} · {{method}}",
+      "readNotice": "Read the notice",
+      "hideNotice": "Hide the notice",
+      "noticeVersion": "Notice version {{version}}",
+      "action": {
+        "given": "I give consent",
+        "refused": "I do not consent",
+        "withdrawn": "Withdraw consent"
+      },
+      "confirmTitle": {
+        "given": "Give consent?",
+        "refused": "Refuse consent?",
+        "withdrawn": "Withdraw consent?"
+      },
+      "confirmBody": {
+        "given": "You agree to this: {{purpose}}. You can withdraw at any time.",
+        "refused": "You do not agree to this: {{purpose}}. You can change your answer later.",
+        "withdrawn": "The school must stop this: {{purpose}}. It takes effect at once."
+      },
+      "confirmAction": {
+        "given": "Yes, I agree",
+        "refused": "Yes, I do not agree",
+        "withdrawn": "Yes, withdraw"
+      },
+      "done": {
+        "given": "Consent saved",
+        "refused": "Your refusal is saved",
+        "withdrawn": "Consent withdrawn"
+      },
+      "history": "History ({{n}})",
+      "hideHistory": "Hide history",
+      "historyRow": "{{name}} · {{date}} · {{method}} · notice version {{version}}"
+    },
+    "correction": {
+      "title": "Request a correction",
+      "formTitle": "What is wrong?",
+      "formBody": "Change only what is wrong. The school checks your request before anything changes.",
+      "note": "Note for the school (up to {{max}} characters)",
+      "submit": "Send to the school",
+      "sent": "Sent to the school",
+      "waiting": "Waiting for the school. You can send another request after the school answers this one.",
+      "kept": "What you typed is still here.",
+      "listTitle": "Your requests",
+      "none": "No requests yet.",
+      "status": {
+        "pending": "Waiting for the school",
+        "approved": "Approved",
+        "rejected": "Not accepted"
+      },
+      "change": "{{label}}: {{from}} → {{to}}",
+      "yourNote": "Your note: {{note}}",
+      "schoolNote": "School’s note: {{note}}",
+      "cannotClear": "Enter the correct value, or explain in the note",
+      "tooLong": "This is too long",
+      "invalidDate": "Enter a past date as YYYY-MM-DD",
+      "invalidPincode": "Enter a 6-digit PIN code",
+      "noteTooLong": "Use 500 characters or fewer",
+      "nothing": "Change a detail or write a note first"
     }
   }
 }

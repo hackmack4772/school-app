@@ -1,5 +1,6 @@
 // Typed app config; Expo inlines EXPO_PUBLIC_* at build time, so each is read by its full name.
 import { z } from 'zod'
+import { Platform } from 'react-native'
 
 const Env = z.object({
   EXPO_PUBLIC_API_URL: z.url(),
@@ -23,8 +24,10 @@ if (!parsed.success) {
   )
 }
 
+// Phones reach the local stack over LAN. The local browser uses the loopback issuer advertised by Keycloak.
+const localWeb = Platform.OS === 'web' && __DEV__ && globalThis.location?.hostname === 'localhost'
 export const env = {
-  apiUrl: `${parsed.data.EXPO_PUBLIC_API_URL.replace(/\/$/, '')}/api/v1`,
-  oidcIssuer: parsed.data.EXPO_PUBLIC_OIDC_ISSUER,
+  apiUrl: `${(localWeb ? 'http://localhost:3000' : parsed.data.EXPO_PUBLIC_API_URL).replace(/\/$/, '')}/api/v1`,
+  oidcIssuer: localWeb ? 'http://localhost:8080/realms/school' : parsed.data.EXPO_PUBLIC_OIDC_ISSUER,
   oidcClientId: parsed.data.EXPO_PUBLIC_OIDC_CLIENT_ID,
 }

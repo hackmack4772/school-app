@@ -1,6 +1,7 @@
 // Parent notifications: absence alerts, leave decisions, exam results, calendar events and announcements; tap marks read, an
 // absence opens that child on Home, exam results the child's Results, a report card that card, a calendar event the
-// Calendar tab (for a child of that school) and an announcement its full text.
+// Calendar tab (for a child of that school), an announcement its full text, a paper consent that child's Consent and a
+// correction decision that child's correction requests.
 import { useCallback, type ComponentProps } from 'react'
 import { FlatList, View } from 'react-native'
 import { router } from 'expo-router'
@@ -20,6 +21,8 @@ const ICONS: Record<string, ComponentProps<typeof Feather>['name']> = {
   announcement: 'volume-2',
   exam_results: 'award',
   report_card: 'file-text',
+  consent_recorded: 'shield',
+  profile_correction: 'edit-3',
 }
 // Calendar notices: icon and chip per change
 const CALENDAR = {
@@ -64,6 +67,11 @@ export function NotificationsScreen() {
           pathname: '/report-card/[studentId]',
           params: n.data?.cardId ? { studentId, cardId: n.data.cardId } : { studentId },
         })
+      // A paper consent recorded by staff opens Consent; a correction decision opens the child's requests
+      if (n.kind === 'consent_recorded' && studentId && children.some(c => c.studentId === studentId))
+        router.push({ pathname: '/child/[studentId]/consent', params: { studentId } })
+      if (n.kind === 'profile_correction' && studentId && children.some(c => c.studentId === studentId))
+        router.push({ pathname: '/child/[studentId]/correction', params: { studentId } })
       // A calendar notice opens the Calendar tab with a child of that school selected
       if (n.kind === 'calendar_event') {
         const child = children.find(c => c.schoolId === n.data?.schoolId)

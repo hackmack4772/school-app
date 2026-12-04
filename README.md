@@ -25,7 +25,10 @@ can use `10.0.2.2`; iOS simulator and web can use `localhost`. Restart with `npx
 `.env` (values are inlined at build time).
 
 Sign in with a dev user from `school-backend/docker/keycloak/realm-school.json` (password `dev-password`).
-Keycloak's `school-app` client allows the redirect URIs `schoolapp://*` and `exp://*`.
+For browser testing, run `npm run web` and open [Expo web](http://localhost:8082). The local browser uses
+the API on port 3000 and Keycloak on port 8080. Sign in as `parent@greenfield.test` to open a child's timetable.
+For an existing local Keycloak realm, add `http://localhost:8082/` to the `school-app` client's valid redirect
+URIs and `http://localhost:8082` to its web origins. If your backend sets `CORS_ORIGINS`, include the same origin.
 
 | Script                                  | Does                                                          |
 | --------------------------------------- | ------------------------------------------------------------- |

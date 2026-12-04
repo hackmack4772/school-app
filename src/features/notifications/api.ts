@@ -4,7 +4,7 @@ import { apiRequest } from '@/shared/api'
 // GET /me/notifications?unread=
 export type AppNotification = {
   id: string
-  kind: string // 'absence', 'leave_decision', 'announcement', 'exam_results' ({ studentId, schoolId, examId, version }) , 'report_card' or 'calendar_event'; other kinds are listed as is
+  kind: string // 'absence', 'leave_decision', 'announcement', 'exam_results' ({ studentId, schoolId, examId, version }) , 'report_card', 'calendar_event', 'consent_recorded' or 'profile_correction' (both { studentId, schoolId }); other kinds are listed as is
 
   title: string
   body: string
